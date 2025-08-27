@@ -1,26 +1,33 @@
-# Stage 1: Build the React application
-FROM node:20-alpine AS builder
-
+# Stage 1: Dependencies with build tools
+FROM node:20-alpine AS deps
+RUN apk add --no-cache libc6-compat python3 make g++
 WORKDIR /app
-
-# Copy package files and install dependencies
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
-# Copy the rest of the application source code
+# Stage 2: Builder with build tools
+FROM node:20-alpine AS builder
+RUN apk add --no-cache python3 make g++
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
 
-# Build the application
-RUN npm run build:fe
+# Stage 3: Runner (minimal)
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
 
-# Stage 2: Serve the application with Nginx
-FROM nginx:alpine
+# Copy public directory and set proper permissions
+COPY --from=builder /app/public ./public
+RUN chown -R nextjs:nodejs /app/public && chmod -R 755 /app/public
 
-# Copy the built assets from the builder stage
-COPY --from=builder /app/dist /usr/share/nginx/html
+# Copy built application
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-# Copy nginx configuration and remove the default
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+USER nextjs
+CMD ["node", "server.js"]

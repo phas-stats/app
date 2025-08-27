@@ -10,7 +10,7 @@ import {
 } from "../../interfaces";
 
 export const APIWrapper = {
-  baseURI: `${process.env.API_BASE_URI}/api`,
+  baseURI: '/api',
 
   // leave steamId: string as is, for compatability on page Home.tsx
   async getSteamUser(steamId: string, appId: number) {

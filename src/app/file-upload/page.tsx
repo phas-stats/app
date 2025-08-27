@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import SEO from "@/components/SEO";
 import { APIWrapper } from "@/services/be/api";
 import { useAuth } from "@/providers/Auth";
 import { processUserStatsForOverallStats } from "@/utils/overallStatsProcessor";
 import { diff } from "@/utils/diff";
-import SEO from "@/components/SEO";
 
 const FileUpload = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -179,9 +179,7 @@ const FileUpload = () => {
                 Go to Home
               </button>
               <button
-                onClick={() =>
-                  window.location.assign(`${process.env.API_BASE_URI}/auth/steam`)
-                }
+                onClick={() => window.location.assign("/api/auth/steam")}
                 className="w-full px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-md transition-colors font-medium"
               >
                 Login with Steam
@@ -197,7 +195,7 @@ const FileUpload = () => {
     <>
       <SEO
         title="File Upload - Phas Stats"
-        description="Upload your Phasmophobia save file to sync your progress and explore your stats"
+        description="Upload your Phasmophobia save file to track and analyze your gameplay statistics and achievements."
       />
       <div className="flex flex-col items-center justify-center min-h-screen px-4 bg-gray-900">
         <div className="w-full max-w-3xl bg-gray-800 rounded-lg shadow-lg overflow-hidden">

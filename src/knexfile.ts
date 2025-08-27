@@ -2,6 +2,9 @@ import type { Knex } from "knex";
 import * as path from "path";
 import { config as cfg } from "./config";
 
+// Register ts-node for TypeScript support
+require('ts-node/register');
+
 const knexConfig: { [key: string]: Knex.Config } = {
   development: {
     client: "postgresql",

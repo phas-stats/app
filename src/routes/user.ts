@@ -7,7 +7,6 @@ import {
   RequestHandler,
   NextFunction,
 } from "express";
-import { RedisClientType } from "redis";
 import { UserData, PhasmophobiaStatsData } from "../interfaces";
 import { UserMiddleware, AuthMiddleware, rateLimiter } from "../middlewares";
 import { decryptSaveFile } from "../utils";

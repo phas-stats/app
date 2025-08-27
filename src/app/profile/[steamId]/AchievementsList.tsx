@@ -1,5 +1,5 @@
 import React, { useState, useContext } from "react";
-import { AppContext } from "../providers/App";
+import { AppContext } from "../../../providers/App";
 
 interface AchievementItemProps {
   name: string;

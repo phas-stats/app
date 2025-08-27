@@ -1,6 +1,26 @@
-import SEO from "@/components/SEO";
+import type { Metadata } from "next";
 
-const logsData = [
+export const metadata: Metadata = {
+  title: "DevLogs - Phas Stats",
+  description: "The development logs of the Phas Stas website.",
+  keywords: "privacy policy, data collection, Phasmophobia privacy, user data",
+};
+
+interface PlannedItem {
+  category: string;
+  items: string[];
+}
+
+interface LogEntryData {
+  version: string;
+  title: string;
+  date: string;
+  description: string;
+  features: string[];
+  planned?: PlannedItem[];
+}
+
+const logsData: LogEntryData[] = [
   {
     version: "1.0",
     title: "Initial Launch",
@@ -42,10 +62,6 @@ const logsData = [
 const Logs = () => {
   return (
     <>
-      <SEO
-        title="Development Logs - Phas Stats"
-        description="See the latest updates with development logs for Phas Stats"
-      />
       <div className="max-w-4xl mx-auto p-6 sm:p-8 bg-gray-900 rounded-xl shadow-2xl border border-gray-700 my-12">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-blue-400 mb-2">
@@ -70,7 +86,12 @@ const Logs = () => {
   );
 };
 
-const LogEntry = ({ log, isLatest }: { log: any; isLatest: boolean }) => {
+interface LogEntryProps {
+  log: LogEntryData;
+  isLatest: boolean;
+}
+
+const LogEntry = ({ log, isLatest }: LogEntryProps) => {
   return (
     <section className="bg-gray-800 p-6 rounded-lg border-l-4 border-blue-500">
       <h2 className="text-2xl font-semibold text-white mb-4 flex items-center">
@@ -120,20 +141,18 @@ const LogEntry = ({ log, isLatest }: { log: any; isLatest: boolean }) => {
           <div>
             <p className="font-medium text-blue-300 mt-6">Planned Updates:</p>
             <div className="grid md:grid-cols-2 gap-6 mt-4">
-              {log.planned.map(
-                (plan: { category: string; items: string[] }, i: number) => (
-                  <div key={i} className="bg-gray-700 p-4 rounded-lg">
-                    <h3 className="font-medium text-blue-300 mb-2">
-                      {plan.category}
-                    </h3>
-                    <ul className="space-y-2 list-disc pl-5">
-                      {plan.items.map((item, j) => (
-                        <li key={j}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )
-              )}
+              {log.planned.map((plan: PlannedItem, i: number) => (
+                <div key={i} className="bg-gray-700 p-4 rounded-lg">
+                  <h3 className="font-medium text-blue-300 mb-2">
+                    {plan.category}
+                  </h3>
+                  <ul className="space-y-2 list-disc pl-5">
+                    {plan.items.map((item, j) => (
+                      <li key={j}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         )}

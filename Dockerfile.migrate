@@ -4,11 +4,19 @@ WORKDIR /app
 
 # Install dependencies
 COPY package*.json ./
-COPY tsconfig*.json ./
+COPY tsconfig.be.json ./
 RUN npm ci
 
-# Copy all source files
-COPY src .
+# Install ts-node globally for TypeScript execution
+RUN npm install -g ts-node typescript
 
-# Run migrations on compiled JS files
-CMD ["sh", "-c", "npx knex migrate:latest --knexfile=knexfile.ts && npx knex seed:run --knexfile=knexfile.ts"]
+# Copy all source files
+COPY src ./src
+
+# Set NODE_PATH to help with module resolution
+ENV NODE_PATH=/app/node_modules
+ENV TS_NODE_PROJECT=/app/tsconfig.be.json
+
+# Run migrations and seeds from the app directory
+WORKDIR /app
+CMD ["sh", "-c", "npx knex migrate:latest --knexfile=src/knexfile.ts && npx knex seed:run --knexfile=src/knexfile.ts"]

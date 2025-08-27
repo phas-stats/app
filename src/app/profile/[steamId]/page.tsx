@@ -4,10 +4,10 @@ import React, { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ProfileStatsSection } from "@/components/ProfileStatsSection";
+import { ProfileStatsSection } from "@/app/profile/[steamId]/ProfileStatsSection";
 import CountryFlag from "@/components/CountryFlag";
-import AchievementList from "@/components/AchievementsList";
 import SEO from "@/components/SEO";
+import AchievementList from "@/app/profile/[steamId]/AchievementsList";
 import { APIWrapper } from "@/services/be/api";
 import { UserDataWithDetailedAchievements } from "@/interfaces";
 import { useAppContext } from "@/providers/App";
@@ -40,7 +40,7 @@ export default function Profile() {
     setIsLoading(isQueryLoading);
   }, [isQueryLoading]);
 
-  if (isError || !userData) {
+  if (isError) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen px-4 bg-gray-900 text-white">
         <div className="w-full max-w-md bg-gray-800 p-8 rounded-lg shadow-lg">
@@ -61,14 +61,19 @@ export default function Profile() {
     );
   }
 
+  // Don't destructure until we know userData exists
+  if (!userData) {
+    return null; // or loading spinner
+  }
+
   const { profile, game, achievements, place, phasmophobiaStats } = userData;
   const isCurrentUser = isAuth && BigInt(steamId!) === authSteamId;
 
   return (
     <>
       <SEO
-        title={`${profile.personaName}'s Profile - Phas Stats`}
-        description="Explore your personal statistics and achievements in Phasmophobia"
+        title={`${profile.personaName}'s profile - Phas Stats`}
+        description={`Profile of ${profile.personaName}`}
       />
       <div className="max-w-7xl mx-auto p-4 md:p-8 pt-16 text-white">
         <div className="flex flex-col lg:flex-row gap-8 items-start">

@@ -2,7 +2,6 @@ import { Pool } from "pg";
 import passport from "passport";
 import { Strategy as SteamStrategy } from "passport-steam";
 import { Router, Request, Response, RequestHandler } from "express";
-import { RedisClientType } from "redis";
 import { JwtUtils, getCookieConfig, getRandomSteamApiKey } from "../utils";
 import { User } from "../interfaces";
 import { config } from "../config";

@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of Service - Phas Stats",
+  description: "Terms of Service for Phas Stats - Understand the conditions and guidelines for using our Phasmophobia statistics service.",
+  keywords: "terms of service, Phasmophobia statistics, Phas Stats rules",
+};
+
 const Terms = () => {
   return (
     <>

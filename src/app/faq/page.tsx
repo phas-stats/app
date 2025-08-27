@@ -1,40 +1,22 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { usePathname } from "next/navigation";
+import { scrollToId } from "@/utils/scrollToId";
 import SEO from "@/components/SEO";
 
-export const scrollToId = (id: string, offset = 100) => {
-  const element = document.getElementById(id);
-  if (element) {
-    const elementPosition = element.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: "smooth",
-    });
-  }
-};
-
 const FAQ = () => {
-  const router = useRouter();
-  const pathname = usePathname();
-
   useEffect(() => {
-    if (pathname.includes("#")) {
-      const id = pathname.split("#")[1];
+    // Check for hash in URL after component mounts
+    const hash = window.location.hash;
+    if (hash) {
+      const id = hash.substring(1); // Remove the # symbol
       setTimeout(() => scrollToId(id), 100);
     }
-  }, [pathname]);
+  }, []);
 
   return (
     <>
-      <SEO
-        title="FAQ - Phas Stats"
-        description="Frequently Asked Questions about Phas Stats"
-      />
+      <SEO title="FAQ - Phas Stats" description="Frequently Asked Questions " />
       <div className="max-w-4xl mx-auto p-6 sm:p-8 bg-gray-900 rounded-xl shadow-2xl border border-gray-700 my-12">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-blue-400 mb-2">
@@ -162,8 +144,8 @@ const FAQ = () => {
                   reasons:
                   <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li>
-                      The system does not have access to users' save files, so
-                      it cannot update them automatically.
+                      The system does not have access to users&rsquo; save
+                      files, so it cannot update them automatically.
                     </li>
                     <li>
                       With the growing database the amount of Steam API requests
@@ -246,7 +228,7 @@ const FAQ = () => {
                     <li>Ensure your game data is publicly available.</li>
                     <li>Login with your Steam account.</li>
                     <li>
-                      After successful login, you'll be redirected to your
+                      After successful login, you&rsquo;ll be redirected to your
                       profile.
                     </li>
                     <li>
@@ -292,8 +274,8 @@ const FAQ = () => {
                   Why should I log in with my Steam account?
                 </h3>
                 <p className="pl-2">
-                  Accounts are distinguished using Steam IDs. Steam's OpenID
-                  verification ensures:
+                  Accounts are distinguished using Steam IDs. Steam&rsquo;s
+                  OpenID verification ensures:
                   <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li>
                       Correct save file attribution - the main reason why users
@@ -321,7 +303,7 @@ const FAQ = () => {
 
           <div className="text-center py-6 border-t border-gray-700 mt-6">
             <p className="text-sm text-gray-500 mt-2">
-              Can't find your question? Contact us for further assistance.
+              Can&rsquo;t find your question? Contact us for further assistance.
             </p>
           </div>
         </div>

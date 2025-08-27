@@ -1,7 +1,7 @@
 import LegacyBadge from "./LegacyBadge";
-import StatCard from "./StatCard";
-import BarChart from "./BarChart";
-import DonutChart from "./DonutChart";
+import StatCard from "../../../components/StatCard";
+import BarChart from "../../../components/BarChart";
+import DonutChart from "../../../components/DonutChart";
 import { JSX } from "react";
 
 // Convert number to Latin numerals

@@ -9,7 +9,6 @@ import CountryFlag from "@/components/CountryFlag";
 import { useAppContext } from "@/providers/App";
 import { useLayoutContext } from "@/providers/Layout";
 import { LeaderboardResponse, Pagination } from "@/interfaces";
-import SEO from "@/components/SEO";
 
 export default function Leaderboard() {
   const [page, setPage] = useState(1);
@@ -34,7 +33,7 @@ export default function Leaderboard() {
 
   useEffect(() => {
     setIsLoading(isQueryLoading);
-  }, [isQueryLoading]);
+  }, [isQueryLoading, setIsLoading]);
   const handlePageChange = (newPage: number) => {
     if (
       leaderboardResponse?.pagination &&
@@ -67,11 +66,6 @@ export default function Leaderboard() {
   }
 
   return (
-    <>
-      <SEO
-        title="Leaderboard - Phas Stats"
-        description="Explore top Phasmophobia players in the ranked leaderboard"
-      />
       <div className="max-w-6xl mx-auto p-4 md:p-8 text-white">
         <h1 className="text-3xl font-bold mb-8 text-center">Leaderboard</h1>
 
@@ -164,7 +158,6 @@ export default function Leaderboard() {
           )}
         </div>
       </div>
-    </>
   );
 }
 
