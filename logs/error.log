@@ -1,0 +1,32 @@
+[2025-08-26T16:28:22.415Z] [31merror[39m: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "steamId"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "number",
+    "code": "invalid_type",
+    "received": "NaN",
+    "path": [
+      "appId"
+    ],
+    "message": "Invalid input: expected number, received NaN"
+  }
+]
+[2025-08-26T16:28:22.415Z] [31merror[39m: GET /api/user - 500 (60ms)
+[2025-08-26T16:28:50.750Z] [31merror[39m: [
+  {
+    "expected": "number",
+    "code": "invalid_type",
+    "received": "NaN",
+    "path": [
+      "appId"
+    ],
+    "message": "Invalid input: expected number, received NaN"
+  }
+]
+[2025-08-26T16:28:50.752Z] [31merror[39m: GET /api/user/leaderboard - 500 (9ms)

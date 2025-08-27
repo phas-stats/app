@@ -1,0 +1,19 @@
+import { Registry, Counter, collectDefaultMetrics } from 'prom-client';
+
+export const registry = new Registry();
+
+collectDefaultMetrics({ register: registry });
+
+export const steamApiRequestsCounter = new Counter({
+  name: 'steam_api_requests_total',
+  help: 'Total number of requests to the Steam API',
+  labelNames: ['token'],
+  registers: [registry],
+});
+
+export const logCounter = new Counter({
+  name: 'log_messages_total',
+  help: 'Total number of log messages by level',
+  labelNames: ['level'],
+  registers: [registry],
+});
