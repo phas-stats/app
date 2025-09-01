@@ -435,8 +435,8 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "topk(50,\n  sum by (ip_address, country, device_type, browser) (\n    increase(http_requests_total[24h])\n  )\n) > 0",
-          "legendFormat": "\"IP: {{ip_address}} | Country: {{country}} | Device: {{device_type}} | Browser: {{browser}}\",",
+          "expr": "topk(50,\n  sum by (ip_address, device_type, browser) (\n    increase(http_requests_total[24h])\n  )\n) > 0",
+          "legendFormat": "\"IP: {{ip_address}}| Device: {{device_type}} | Browser: {{browser}}\",",
           "range": true,
           "refId": "A"
         }
