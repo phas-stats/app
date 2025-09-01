@@ -19,6 +19,7 @@
     "include": ["src/**/*.ts"],
     "exclude": [
       "node_modules",
+      "src/app",
       "**/*.test.ts",
       "**/*.spec.ts",
       "dist",

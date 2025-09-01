@@ -4,7 +4,7 @@ import session from "express-session";
 import bodyParser from "body-parser";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import { requestLogger } from "./middlewares";
+import { requestLogger, requestTrackingMiddleware } from "./middlewares";
 import userRouter from "./routes/user";
 import authRouter from "./routes/auth";
 import overallStatsRouter from "./routes/overallStats";
@@ -20,7 +20,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      `http://localhost:${config.FE_PORT}`,
+      `${config.SITE_DOMAIN}`,
       "http://localhost",
       "http://phas-stats.dedyn.io",
       "https://phas-stats.dedyn.io",
@@ -32,12 +32,24 @@ app.use(
   })
 );
 
-(BigInt.prototype as any).toJSON = function() {
+(BigInt.prototype as any).toJSON = function () {
   return this.toString();
 };
+
 app.use(requestLogger);
 app.use(bodyParser.json());
 app.use(cookieParser());
+
+app.get("/metrics", async (_req: Request, res: Response) => {
+  try {
+    res.set("Content-Type", registry.contentType);
+    res.end(await registry.metrics());
+  } catch (ex) {
+    res.status(500).end(ex);
+  }
+});
+
+app.use(requestTrackingMiddleware);
 // session is necessary for passport functionality
 app.use(
   session({
@@ -60,15 +72,6 @@ app.use("/api", apiRouter);
 
 app.get("/health", (_req: Request, res: Response) => {
   res.status(200).json({ message: "OK" });
-});
-
-app.get("/metrics", async (_req: Request, res: Response) => {
-  try {
-    res.set("Content-Type", registry.contentType);
-    res.end(await registry.metrics());
-  } catch (ex) {
-    res.status(500).end(ex);
-  }
 });
 
 app.use((_req: Request, res: Response) => {
