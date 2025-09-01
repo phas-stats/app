@@ -11,7 +11,25 @@ interface SlidingMenuProps {
 
 export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isFirstVisit, setIsFirstVisit] = useState(false);
   const { isAuth, steamId, logout } = useAuth();
+
+  // Check if it's the user's first visit
+  useEffect(() => {
+    const hasVisitedBefore = sessionStorage.getItem("hasVisitedBefore");
+
+    if (!hasVisitedBefore) {
+      setIsFirstVisit(true);
+      sessionStorage.setItem("hasVisitedBefore", "true");
+
+      // Remove the glow effect after 5 seconds
+      const timer = setTimeout(() => {
+        setIsFirstVisit(false);
+      }, 2 * 60 * 1000);
+
+      return () => clearTimeout(timer);
+    }
+  }, []);
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -46,8 +64,16 @@ export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
       {/* Menu Toggle Button */}
       <button
         className={`menu-toggle fixed z-50 p-3 bg-gray-800 hover:bg-gray-700 rounded-full transition-all duration-300 
-          ${isOpen ? "left-[calc(16rem-40px)]" : "left-4"} top-4`}
-        onClick={() => setIsOpen(!isOpen)}
+    ${isOpen ? "left-[calc(16rem-40px)]" : "left-4"} top-4
+    ${
+      isFirstVisit
+        ? "ring-4 ring-blue-700 ring-opacity-80 shadow-lg shadow-blue-700/50 animate-pulse"
+        : ""
+    }`}
+        onClick={() => {
+          setIsOpen(!isOpen);
+          setIsFirstVisit(false); // Remove glow when clicked
+        }}
         style={{ overflow: "visible" }}
       >
         <div className="relative w-6 h-6">
@@ -80,7 +106,13 @@ export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
           >
             <div className="p-6 h-full flex flex-col">
-              <h2 className="text-2xl font-bold mb-8 text-white">Phas Stats</h2>
+              {/* Apply October Crow font to the title */}
+              <h2
+                className="text-2xl font-bold mb-8 text-white"
+                style={{ fontFamily: "'October Crow', sans-serif" }}
+              >
+                Phas Stats
+              </h2>
 
               <nav className="flex-1 overflow-y-auto">
                 <ul className="space-y-4">
@@ -88,8 +120,8 @@ export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
                     <MenuItem
                       href="/"
                       icon="🎮"
-                      title="Get Your Steam Info"
-                      description="View your profile and stats"
+                      title="Get Your Profile Info"
+                      description="Check your Phasmophobia stats with Steam"
                       onClick={() => setIsOpen(false)}
                     />
                   ) : null}
@@ -98,15 +130,15 @@ export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
                       href="/"
                       icon="🏠"
                       title="Home"
-                      description="View global stats or request another user"
+                      description="View global stats or check another user's stats"
                       onClick={() => setIsOpen(false)}
                     />
                   ) : null}
                   <MenuItem
                     href="/leaderboard"
                     icon="🏆"
-                    title="Leaderboards"
-                    description="Top players rankings"
+                    title="Leaderboard"
+                    description="Check out Phasmophobia players rankings"
                     onClick={() => setIsOpen(false)}
                   />
 
@@ -117,7 +149,7 @@ export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
                         href={`/profile/${steamId}`}
                         icon="👤"
                         title="My Profile"
-                        description="View your personal stats"
+                        description="View your personal Phasmophobia stats"
                         onClick={() => setIsOpen(false)}
                       />
                       <MenuItem

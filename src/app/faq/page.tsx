@@ -16,7 +16,10 @@ const FAQ = () => {
 
   return (
     <>
-      <SEO title="FAQ - Phas Stats" description="Frequently Asked Questions " />
+      <SEO
+        title="FAQ - Phas Stats"
+        description="Frequently Asked Questions for Phas Stats website"
+      />
       <div className="max-w-4xl mx-auto p-6 sm:p-8 bg-gray-900 rounded-xl shadow-2xl border border-gray-700 my-12">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-blue-400 mb-2">
@@ -57,41 +60,36 @@ const FAQ = () => {
                     On the home page you should use any of the available Steam
                     identifiers:
                   </p>
-                  <ul className="list-disc pl-5 mt-2 space-y-1">
-                    <li>
-                      Profile URL (
-                      <code className="bg-gray-600 px-1 rounded break-words">
+                  <ul className="pl-5 mt-2 space-y-2 list-disc list-inside">
+                    <li className="flex flex-col sm:flex-row sm:items-start gap-1">
+                      <span className="flex-shrink-0">Profile URL:</span>
+                      <code className="bg-gray-600 px-2 py-1 rounded text-sm break-all font-mono max-w-full">
                         https://steamcommunity.com/profiles/7656119XXXXXXXXXX
                       </code>
-                      )
                     </li>
-                    <li>
-                      steamID64 (
-                      <code className="bg-gray-600 px-1 rounded">
+                    <li className="flex flex-col sm:flex-row sm:items-center gap-1">
+                      <span className="flex-shrink-0">steamID64:</span>
+                      <code className="bg-gray-600 px-2 py-1 rounded text-sm break-all font-mono">
                         7656119XXXXXXXXXX
                       </code>
-                      )
                     </li>
-                    <li>
-                      SteamID2 (
-                      <code className="bg-gray-600 px-1 rounded">
+                    <li className="flex flex-col sm:flex-row sm:items-center gap-1">
+                      <span className="flex-shrink-0">SteamID2:</span>
+                      <code className="bg-gray-600 px-2 py-1 rounded text-sm break-all font-mono">
                         STEAM_0:0:XXXXXX
                       </code>
-                      )
                     </li>
-                    <li>
-                      SteamID3 (
-                      <code className="bg-gray-600 px-1 rounded">
+                    <li className="flex flex-col sm:flex-row sm:items-center gap-1">
+                      <span className="flex-shrink-0">SteamID3:</span>
+                      <code className="bg-gray-600 px-2 py-1 rounded text-sm break-all font-mono">
                         [U:1:XXXXXX]
                       </code>
-                      )
                     </li>
-                    <li>
-                      Custom URLs (
-                      <code className="bg-gray-600 px-1 rounded break-words">
+                    <li className="flex flex-col sm:flex-row sm:items-start gap-1">
+                      <span className="flex-shrink-0">Custom URLs:</span>
+                      <code className="bg-gray-600 px-2 py-1 rounded text-sm break-all font-mono max-w-full">
                         https://steamcommunity.com/profiles/username
                       </code>
-                      )
                     </li>
                   </ul>
                   <p className="mt-2">
@@ -236,7 +234,7 @@ const FAQ = () => {
                     </li>
                     <li>
                       Select your{" "}
-                      <code className="bg-gray-600 px-1 rounded">
+                      <code className="bg-gray-600 px-1 rounded break-words">
                         SaveFile.txt
                       </code>
                       .

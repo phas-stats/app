@@ -135,6 +135,10 @@ export const APIWrapper = {
     return this._fetchWrapper<UserCountResponse>(`${this.baseURI}/user/count`);
   },
 
+  async getUserIds() {
+    return this._fetchWrapper<bigint[]>(`${this.baseURI}/user/ids`);
+  },
+
   async _fetchWrapper<T>(url: string, options: RequestInit = {}): Promise<T> {
     let response: Response;
 

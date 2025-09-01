@@ -45,15 +45,6 @@ export const prodSchema = baseSchema.extend({
       "API_PORT must be a valid port number"
     ),
   API_HOST: z.string().min(1, "API_HOST is required"),
-  FE_PORT: z
-    .string()
-    .min(1, "FE_PORT is required")
-    .transform((port) => parseInt(port))
-    .refine(
-      (port) => port > 0 && port <= 65535,
-      "FE_PORT must be a valid port number"
-    ),
-  FE_HOST: z.string().min(1, "FE_HOST is required"),
   SITE_DOMAIN: z.string().min(1, "SITE_DOMAIN is required"),
 });
 
@@ -68,9 +59,7 @@ export const devSchema = baseSchema.extend({
   REDIS_PORT: z.string().default("6379").transform(() => 6379),
   API_PORT: z.string().default("8000").transform(() => 8000),
   API_HOST: z.string().default("localhost").transform(() => "localhost"),
-  FE_PORT: z.string().default("5173").transform(() => 5173),
-  FE_HOST: z.string().default("localhost").transform(() => "localhost"),
-  SITE_DOMAIN: z.string().default("localhost").transform(() => "localhost:5173"),
+  SITE_DOMAIN: z.string().default("localhost").transform(() => "http://localhost:5173"),
 });
 
 export const envSchema = z.discriminatedUnion("NODE_ENV", [

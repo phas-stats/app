@@ -15,8 +15,8 @@ export default (pool: Pool, redisClient: any) => {
   passport.use(
     new SteamStrategy(
       {
-        returnURL: `http://${config.SITE_DOMAIN}/api/auth/steam/callback`,
-        realm: `http://${config.SITE_DOMAIN}`,
+        returnURL: `${config.SITE_DOMAIN}/api/auth/steam/callback`,
+        realm: `${config.SITE_DOMAIN}`,
         apiKey: getRandomSteamApiKey(),
       },
       (
@@ -59,7 +59,7 @@ export default (pool: Pool, redisClient: any) => {
     rateLimiter(redisClient, { windowMs: 24 * 60 * 60 * 1000, max: 50 }),
     passport.authenticate("steam", {
       session: false,
-      failureRedirect: `http://${config.FE_HOST}:${config.FE_PORT}/`,
+      failureRedirect: `${config.SITE_DOMAIN}/`,
     })
   );
 
@@ -77,7 +77,7 @@ export default (pool: Pool, redisClient: any) => {
             );
             logger.warn(`Steam authentication failed: ${info?.message}`);
             return res.redirect(
-              `http://${config.FE_HOST}:${config.FE_PORT}/auth/failed?error=${message}`
+              `${config.SITE_DOMAIN}/auth/failed?error=${message}`
             );
           }
 
@@ -127,7 +127,7 @@ export default (pool: Pool, redisClient: any) => {
         res.cookie("refreshToken", refreshToken, refreshCfg);
 
         res.redirect(
-          `http://${config.FE_HOST}:${config.FE_PORT}/profile/${steamUser.steamId}`
+          `${config.SITE_DOMAIN}/profile/${steamUser.steamId}`
         );
       } catch (error) {
         logger.error(
@@ -137,7 +137,7 @@ export default (pool: Pool, redisClient: any) => {
           error instanceof Error ? error.message : "An unknown error occurred."
         );
         res.redirect(
-          `http://${config.FE_HOST}:${config.FE_PORT}/auth/failed?error=${message}`
+          `${config.SITE_DOMAIN}/auth/failed?error=${message}`
         );
       }
     }

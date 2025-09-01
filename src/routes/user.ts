@@ -15,7 +15,7 @@ import {
   GetLeaderboardSchema,
   UserDataSchema,
 } from "../schemas";
-import { PhasmophobiaStatsDAL } from "../db/dals";
+import { PhasmophobiaStatsDAL, UserDAL } from "../db/dals";
 import logger from "../utils/logger";
 
 const upload = multer({ storage: multer.memoryStorage() });
@@ -122,5 +122,11 @@ export default (pool: Pool, redisClient: any) => {
     }
   );
 
+  router.get("/ids", async (_: Request, res: Response) => {
+    const result = await UserDAL(pool).getIds();
+    res.status(200).json(result);
+  });
+
   return router;
+
 };

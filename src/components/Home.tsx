@@ -12,12 +12,6 @@ import Link from "next/link";
 import OverallStatsSection from "@/components/OverallStatsSection";
 import { useLayoutContext } from "@/providers/Layout";
 
-
-// Define the shape of the context provided by Layout.tsx
-type LayoutContext = {
-  setIsLoading: (isLoading: boolean) => void;
-};
-
 const welcomeMessages = (
   count: React.ReactNode
 ): { title: React.ReactNode; subtitle: string }[] => [
@@ -29,7 +23,7 @@ const welcomeMessages = (
   {
     title: "Your Complete Phasmophobia Profile",
     subtitle:
-      "Showcase your hunting achievements, cursed possessions mastery, and survival rates in one comprehensive dashboard.",
+      "Track your ghost hunting accomplishments and survival metrics all in one detailed dashboard.",
   },
   {
     title: <>Join {count === 0 ? "Our Community of" : count} Hunters!</>,
@@ -207,7 +201,7 @@ export default function Home() {
                     placeholder="e.g. 7656119XXXXXXXXXX"
                     value={steamId}
                     onChange={(e) => setSteamId(e.target.value)}
-                    className="w-full p-3 rounded-md bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full p-3 rounded-md bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
                     required
                   />
                   <p className="text-xs text-gray-400 mt-2 text-center opacity-60">
@@ -267,7 +261,7 @@ export default function Home() {
               onClick={handleScrollToStats}
               className="inline-flex flex-col items-center text-gray-400 hover:text-white transition-colors duration-300 group"
             >
-              <span className="mb-2 text-sm font-semibold tracking-wider uppercase group-hover:text-blue-300 transition-colors duration-300">
+              <span className="mb-2 text-sm font-semibold tracking-wider uppercase group-hover:text-blue-300 transition-colors duration-300 opacity-60">
                 Check global statistics
               </span>
               <svg

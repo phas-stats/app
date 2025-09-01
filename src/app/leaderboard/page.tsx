@@ -9,12 +9,13 @@ import CountryFlag from "@/components/CountryFlag";
 import { useAppContext } from "@/providers/App";
 import { useLayoutContext } from "@/providers/Layout";
 import { LeaderboardResponse, Pagination } from "@/interfaces";
+import SEO from "@/components/SEO";
 
 export default function Leaderboard() {
   const [page, setPage] = useState(1);
   const pageSize = 10;
   const { appId } = useAppContext();
-  const router = useRouter(); // Use LayoutContext instead of useOutletContext
+  const router = useRouter();
   const { setIsLoading } = useLayoutContext();
 
   const {
@@ -28,8 +29,6 @@ export default function Leaderboard() {
     queryFn: () => APIWrapper.getLeaderboard(appId, page, pageSize),
     staleTime: 5 * 60 * 1000,
   });
-
-  // Sync loading state with layout
 
   useEffect(() => {
     setIsLoading(isQueryLoading);
@@ -66,6 +65,11 @@ export default function Leaderboard() {
   }
 
   return (
+    <>
+      <SEO
+        title="Leaderboard - Phas Stats"
+        description={`Global leaderboard page of Phasmophobia players. Compare your statistics with other ${leaderboardResponse?.pagination.total} users`}
+      />
       <div className="max-w-6xl mx-auto p-4 md:p-8 text-white">
         <h1 className="text-3xl font-bold mb-8 text-center">Leaderboard</h1>
 
@@ -99,18 +103,8 @@ export default function Leaderboard() {
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span
-                        className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
-                          user.place === 1
-                            ? "bg-yellow-500 text-yellow-900"
-                            : user.place === 2
-                            ? "bg-gray-400 text-gray-900"
-                            : user.place === 3
-                            ? "bg-yellow-700 text-yellow-100"
-                            : "bg-gray-700 text-gray-200"
-                        } ${
-                          user.has_stats
-                            ? "ring-2 ring-offset-2 ring-offset-gray-800 ring-teal-400"
-                            : ""
+                        className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium  ${
+                          user.has_stats ? "ring-2 ring-teal-400" : ""
                         }`}
                       >
                         #{user.place}
@@ -118,7 +112,7 @@ export default function Leaderboard() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <Link
-                        href={`/profile/${user.steam_id}`} // Changed 'to' to 'href'
+                        href={`/profile/${user.steam_id}`}
                         className="flex items-center hover:text-blue-400 transition"
                       >
                         <span className="ml-2 font-medium">
@@ -158,6 +152,7 @@ export default function Leaderboard() {
           )}
         </div>
       </div>
+    </>
   );
 }
 

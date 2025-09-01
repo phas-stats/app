@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - Phas Stats",
+  title: "Privacy Policy",
   description:
     "Privacy and data collection policy for Phas Stats. Learn how we handle your Phasmophobia statistics and personal data.",
-  keywords: "privacy policy, data collection, Phasmophobia privacy, user data",
+  keywords: "privacy policy, data collection, user data",
 };
 
 const Privacy = () => {

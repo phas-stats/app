@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "DevLogs - Phas Stats",
+  title: "Dev Logs",
   description: "The development logs of the Phas Stas website.",
   keywords: "privacy policy, data collection, Phasmophobia privacy, user data",
 };

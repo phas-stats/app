@@ -5,9 +5,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { FaEnvelope, FaReddit, FaTwitter } from "react-icons/fa";
 
-// Scroll to top on route change
 const ScrollToTop = () => {
-  const pathname = usePathname(); // usePathname instead of useLocation
+  const pathname = usePathname();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -31,7 +30,7 @@ export default function Footer() {
               <ul className="space-y-3">
                 <li>
                   <Link
-                    href="/logs" // Changed 'to' to 'href'
+                    href="/devlogs"
                     className="text-gray-300 hover:text-blue-400 transition-colors duration-200 flex items-center justify-center md:justify-start"
                   >
                     <span className="hover:translate-x-1 transition-transform">
@@ -50,7 +49,7 @@ export default function Footer() {
               <ul className="space-y-3">
                 <li>
                   <Link
-                    href="/faq#general" // Changed 'to' to 'href'
+                    href="/faq#general"
                     className="text-gray-300 hover:text-blue-400 transition-colors duration-200 flex items-center justify-center md:justify-start"
                   >
                     <span className="hover:translate-x-1 transition-transform">
@@ -60,7 +59,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/faq#technical" // Changed 'to' to 'href'
+                    href="/faq#technical"
                     className="text-gray-300 hover:text-blue-400 transition-colors duration-200 flex items-center justify-center md:justify-start"
                   >
                     <span className="hover:translate-x-1 transition-transform">
@@ -70,7 +69,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/faq#data" // Changed 'to' to 'href'
+                    href="/faq#data"
                     className="text-gray-300 hover:text-blue-400 transition-colors duration-200 flex items-center justify-center md:justify-start"
                   >
                     <span className="hover:translate-x-1 transition-transform">
@@ -89,7 +88,7 @@ export default function Footer() {
               <ul className="space-y-3">
                 <li>
                   <Link
-                    href="/privacy" // Changed 'to' to 'href'
+                    href="/privacy"
                     className="text-gray-300 hover:text-blue-400 transition-colors duration-200 flex items-center justify-center md:justify-start"
                   >
                     <span className="hover:translate-x-1 transition-transform">
@@ -99,7 +98,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/terms" // Changed 'to' to 'href'
+                    href="/terms"
                     className="text-gray-300 hover:text-blue-400 transition-colors duration-200 flex items-center justify-center md:justify-start"
                   >
                     <span className="hover:translate-x-1 transition-transform">
@@ -148,8 +147,7 @@ export default function Footer() {
           {/* Copyright */}
           <div className="mt-16 pt-8 border-t border-gray-800 text-center">
             <p className="text-gray-500 text-sm">
-              &copy; {new Date().getFullYear()} Phas Stats. All rights
-              reserved.
+              &copy; 2025-present Phas Stats. All rights reserved.
             </p>
           </div>
         </div>

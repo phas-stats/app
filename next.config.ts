@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Enable standalone output for Docker
   output: "standalone",
+
   async rewrites() {
     return [
       {
@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
         destination:
           process.env.NODE_ENV === "production"
             ? "http://backend:8000/api/:path*"
-            : "http://localhost:8000/api/:path*", // Proxy to Backend
+            : "http://localhost:8000/api/:path*",
       },
     ];
   },

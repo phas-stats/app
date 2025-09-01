@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service - Phas Stats",
-  description: "Terms of Service for Phas Stats - Understand the conditions and guidelines for using our Phasmophobia statistics service.",
+  title: "Terms of Service",
+  description: "Terms of Service for Phas Stats - Understand the conditions and guidelines for using our Phas Stats service.",
   keywords: "terms of service, Phasmophobia statistics, Phas Stats rules",
 };
 
