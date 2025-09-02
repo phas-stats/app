@@ -1,0 +1,22 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies
+COPY package*.json ./
+COPY tsconfig.be.json ./
+RUN npm ci
+
+# Install ts-node globally for TypeScript execution
+RUN npm install -g ts-node typescript
+
+# Copy all source files
+COPY src ./src
+
+# Set NODE_PATH to help with module resolution
+ENV NODE_PATH=/app/node_modules
+ENV TS_NODE_PROJECT=/app/tsconfig.be.json
+
+# Run migrations and seeds from the app directory
+WORKDIR /app
+CMD ["sh", "-c", "npx knex migrate:latest --knexfile=src/knexfile.ts && npx knex seed:run --knexfile=src/knexfile.ts"]
