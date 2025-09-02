@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { FaEnvelope, FaReddit, FaTwitter } from "react-icons/fa";
+import { FaEnvelope, FaReddit } from "react-icons/fa";
 
 const ScrollToTop = () => {
   const pathname = usePathname();
@@ -116,29 +116,20 @@ export default function Footer() {
               </h3>
               <div className="flex justify-center md:justify-start space-x-6 mt-4">
                 <a
-                  href="mailto:contact@phasmo-stats.mock"
+                  href="mailto:support@phas-stats.com"
                   aria-label="Email"
                   className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
                 >
                   <FaEnvelope className="h-6 w-6" />
                 </a>
                 <a
-                  href="https://www.reddit.com"
+                  href="https://www.reddit.com/r/phas_stats"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Reddit"
                   className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
                 >
                   <FaReddit className="h-6 w-6" />
-                </a>
-                <a
-                  href="https://www.twitter.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Twitter"
-                  className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
-                >
-                  <FaTwitter className="h-6 w-6" />
                 </a>
               </div>
             </div>

@@ -44,6 +44,7 @@ export default function Home() {
     title: React.ReactNode;
     subtitle: string;
   } | null>(null);
+  const [showLoginForm, setShowLoginForm] = useState(false);
 
   const { data: userCountData } = useQuery({
     queryKey: ["userCount"],
@@ -155,6 +156,13 @@ export default function Home() {
     }
   };
 
+  const handleScrollToLogin = () => {
+    const loginSection = document.getElementById("login-section");
+    if (loginSection) {
+      loginSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   const isLoading = isCreatingUser || isLoadingStats;
 
   useEffect(() => {
@@ -163,9 +171,50 @@ export default function Home() {
 
   return (
     <div className="bg-gray-900 text-white">
-      {/* Section 1: Welcome and Login */}
+      {/* Section 1: Welcome Text Only on Mobile */}
       <div className="min-h-screen flex flex-col">
-        <div className="flex-grow flex flex-col md:flex-row items-center justify-center p-4">
+        {/* Mobile Welcome Section */}
+        <div className="md:hidden flex flex-col items-center justify-center min-h-screen p-8 text-center">
+          {welcome ? (
+            <>
+              <h1 className="text-4xl font-bold mb-4 drop-shadow-lg">
+                {welcome.title}
+              </h1>
+              <p className="text-lg text-gray-300 mb-8">
+                {welcome.subtitle}
+              </p>
+              
+              {/* Scroll Down Arrow for Mobile */}
+              <button
+                onClick={handleScrollToLogin}
+                className="inline-flex flex-col items-center text-gray-400 hover:text-white transition-colors duration-300 group mt-8"
+              >
+                <span className="mb-2 text-sm font-semibold tracking-wider uppercase group-hover:text-blue-300 transition-colors duration-300 opacity-60">
+                  Scroll down
+                </span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-6 w-6 animate-bounce text-gray-500 group-hover:text-blue-400 transition-colors duration-300"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+            </>
+          ) : (
+            <div className="h-28 w-full animate-pulse bg-gray-800 rounded-lg" />
+          )}
+        </div>
+
+        {/* Desktop Layout (unchanged) */}
+        <div className="hidden md:flex flex-grow flex-col md:flex-row items-center justify-center p-4">
           {/* Left Side: Welcome Text */}
           <div className="md:w-1/2 flex justify-center md:justify-end p-8 md:p-12 lg:p-16">
             <div className="max-w-md text-center md:text-right">
@@ -254,7 +303,76 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Scroll Down Arrow */}
+        {/* Mobile Login Section */}
+        <div id="login-section" className="md:hidden p-4 flex items-center justify-center">
+          <div className="w-full max-w-md bg-gray-800 p-8 rounded-lg shadow-lg">
+            <h2 className="text-3xl font-bold mb-6 text-center">
+              Enter Your Steam ID
+            </h2>
+            <form onSubmit={handleSubmit}>
+              <div className="mb-4">
+                <label htmlFor="steamId-mobile" className="block text-gray-300 mb-2">
+                  Steam ID or Profile URL
+                </label>
+                <input
+                  id="steamId-mobile"
+                  type="text"
+                  placeholder="e.g. 7656119XXXXXXXXXX"
+                  value={steamId}
+                  onChange={(e) => setSteamId(e.target.value)}
+                  className="w-full p-3 rounded-md bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  required
+                />
+                <p className="text-xs text-gray-400 mt-2 text-center opacity-60">
+                  <Link
+                    href="/faq#general"
+                    className="text-blue-400 hover:underline"
+                  >
+                    Where can I find my Steam ID?
+                  </Link>
+                </p>
+              </div>
+              <button
+                type="submit"
+                className="w-full p-3 rounded-md bg-blue-600 hover:bg-blue-700 transition disabled:opacity-50 flex justify-center items-center"
+                disabled={isLoading}
+              >
+                Submit
+              </button>
+              {error && (
+                <div className="mt-4 p-3 bg-red-900/50 border border-red-700 rounded text-red-300">
+                  {error}
+                </div>
+              )}
+            </form>
+
+            {!isAuth && (
+              <div>
+                <div className="mt-6 flex items-center">
+                  <div className="flex-grow border-t border-gray-600"></div>
+                  <span className="mx-4 text-gray-400">OR</span>
+                  <div className="flex-grow border-t border-gray-600"></div>
+                </div>
+
+                <button
+                  onClick={handleSteamLogin}
+                  className="w-full mt-6 p-3 rounded-md bg-[#171a21] hover:bg-[#2a3a5a] transition flex items-center justify-center gap-2"
+                >
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg"
+                    alt="Steam logo"
+                    className="h-6 w-6"
+                  />
+                  <span className="text-white font-medium">
+                    Login with Steam
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Scroll Down Arrow for Desktop */}
         {showStats && (
           <div className="text-center pb-8 hidden md:block">
             <button
