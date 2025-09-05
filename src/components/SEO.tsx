@@ -1,40 +1,29 @@
-"use client";
-
-import { useEffect } from "react";
+import Head from "next/head";
+import { config } from "@/config";
 
 interface SEOProps {
   title?: string;
   description?: string;
   keywords?: string;
+  canonicalUrl?: string;
 }
 
 export default function SEO({
   title = "Phas Stats",
   description = "Track your Phasmophobia gameplay statistics",
   keywords = "Phasmophobia, statistics, tracker",
+  canonicalUrl,
 }: SEOProps) {
-  useEffect(() => {
-    // Update title
-    document.title = title;
-
-    // Update or create meta description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement("meta");
-      metaDesc.setAttribute("name", "description");
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute("content", description);
-
-    // Update or create meta keywords (optional)
-    let metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (!metaKeywords) {
-      metaKeywords = document.createElement("meta");
-      metaKeywords.setAttribute("name", "keywords");
-      document.head.appendChild(metaKeywords);
-    }
-    metaKeywords.setAttribute("content", keywords);
-  }, [title, description, keywords]);
-
-  return null;
+  const siteDomain = process.env.NEXT_SITE_DOMAIN;
+  return (
+    <Head>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <meta name="keywords" content={keywords} />
+      {canonicalUrl && (
+        <link rel="canonical" href={`${siteDomain}${canonicalUrl}`} />
+      )}
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+    </Head>
+  );
 }

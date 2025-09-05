@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms of Service for Phas Stats - Understand the conditions and guidelines for using our Phas Stats service.",
-  keywords: "terms of service, Phasmophobia statistics, Phas Stats rules",
+  description:
+    "Terms of Service for Phas Stats - Understand the conditions and guidelines for using our Phas Stats service.",
+    
 };
 
 const Terms = () => {
@@ -37,16 +38,22 @@ const Terms = () => {
             </h2>
             <div className="space-y-3">
               <p>
-                <strong>User:</strong> Any individual who accesses or interacts with the Service.
+                <strong>User:</strong> Any individual who accesses or interacts
+                with the Service.
               </p>
               <p>
-                <strong>Service:</strong> Phas Stats website and its associated functionality that collects, processes, and visualizes game statistics.
+                <strong>Service:</strong> Phas Stats website and its associated
+                functionality that collects, processes, and visualizes game
+                statistics.
               </p>
               <p>
-                <strong>Provided Service:</strong> Aggregation and visualization of Phasmophobia game statistics collected through Steam API and user-submitted data.
+                <strong>Provided Service:</strong> Aggregation and visualization
+                of Phasmophobia game statistics collected through Steam API and
+                user-submitted data.
               </p>
               <p>
-                <strong>Content:</strong> All visualizations, text, graphics, and data representations provided by the Service.
+                <strong>Content:</strong> All visualizations, text, graphics,
+                and data representations provided by the Service.
               </p>
             </div>
           </section>
@@ -70,16 +77,20 @@ const Terms = () => {
             </h2>
             <div className="space-y-3">
               <p className="font-medium text-blue-300">
-                Phas Stats is a non-profit community service designed to help Phasmophobia players understand their gameplay patterns.
+                Phas Stats is a non-profit community service designed to help
+                Phasmophobia players understand their gameplay patterns.
               </p>
               <p>The Service collects game data through:</p>
               <ul className="list-disc pl-5 space-y-2">
                 <li>Steam Web API (public profile information only)</li>
-                <li>User-submitted save files (strictly voluntary contributions)</li>
+                <li>
+                  User-submitted save files (strictly voluntary contributions)
+                </li>
               </ul>
               <p>
-                This data is aggregated and presented through graphical visualizations to help users understand gameplay statistics and community trends.
-                No commercial use is made of collected data.
+                This data is aggregated and presented through graphical
+                visualizations to help users understand gameplay statistics and
+                community trends. No commercial use is made of collected data.
               </p>
             </div>
           </section>
@@ -102,14 +113,23 @@ const Terms = () => {
               User Rights & Responsibilities
             </h2>
             <div className="space-y-3">
-              <h3 className="text-lg font-medium text-blue-300">You have the right to:</h3>
+              <h3 className="text-lg font-medium text-blue-300">
+                You have the right to:
+              </h3>
               <ul className="list-disc pl-5 space-y-2">
                 <li>Access publicly available information on the Service</li>
-                <li>View personal and aggregated statistics through our visualizations</li>
-                <li>Submit voluntary data contributions through approved methods</li>
+                <li>
+                  View personal and aggregated statistics through our
+                  visualizations
+                </li>
+                <li>
+                  Submit voluntary data contributions through approved methods
+                </li>
               </ul>
-              
-              <h3 className="text-lg font-medium text-blue-300 mt-4">You agree to:</h3>
+
+              <h3 className="text-lg font-medium text-blue-300 mt-4">
+                You agree to:
+              </h3>
               <ul className="list-disc pl-5 space-y-2">
                 <li>Provide accurate information when submitting data</li>
                 <li>Use the Service only for lawful purposes</li>
@@ -137,14 +157,27 @@ const Terms = () => {
             </h2>
             <div className="space-y-3">
               <p className="text-red-300 font-medium">
-                Violation of these prohibitions may result in immediate termination of access:
+                Violation of these prohibitions may result in immediate
+                termination of access:
               </p>
               <ul className="list-disc pl-5 space-y-2">
-                <li>Any malicious activity including DDoS attacks or service disruption</li>
-                <li>Attempts to compromise Service functionality or data integrity</li>
-                <li>Submission of falsified, manipulated, or unauthorized data</li>
-                <li>Reverse engineering or unauthorized access to Service systems</li>
-                <li>Automated scraping or data collection without explicit permission</li>
+                <li>
+                  Any malicious activity including DDoS attacks or service
+                  disruption
+                </li>
+                <li>
+                  Attempts to compromise Service functionality or data integrity
+                </li>
+                <li>
+                  Submission of falsified, manipulated, or unauthorized data
+                </li>
+                <li>
+                  Reverse engineering or unauthorized access to Service systems
+                </li>
+                <li>
+                  Automated scraping or data collection without explicit
+                  permission
+                </li>
                 <li>Commercial use of Service data without written consent</li>
               </ul>
             </div>
@@ -170,7 +203,10 @@ const Terms = () => {
             <div className="space-y-3">
               <p>We commit to:</p>
               <ul className="list-disc pl-5 space-y-2">
-                <li>Maintain security of collected data using industry-standard practices</li>
+                <li>
+                  Maintain security of collected data using industry-standard
+                  practices
+                </li>
                 <li>Provide read-only access to authorized data</li>
                 <li>Ensure Service availability</li>
                 <li>Clearly communicate all data collection practices</li>
@@ -204,12 +240,20 @@ const Terms = () => {
             </h2>
             <div className="space-y-3">
               <ul className="list-disc pl-5 space-y-2">
-                <li>Modify or discontinue Service at any time without liability</li>
+                <li>
+                  Modify or discontinue Service at any time without liability
+                </li>
                 <li>Restrict access to users violating these Terms</li>
-                <li>Process collected data for Service improvement and maintenance</li>
+                <li>
+                  Process collected data for Service improvement and maintenance
+                </li>
                 <li>Display aggregated, anonymized statistics publicly</li>
-                <li>Update these Terms with 30 days notice for significant changes</li>
-                <li>Remove content that violates these Terms at our discretion</li>
+                <li>
+                  Update these Terms with 30 days notice for significant changes
+                </li>
+                <li>
+                  Remove content that violates these Terms at our discretion
+                </li>
               </ul>
             </div>
           </section>
@@ -233,15 +277,26 @@ const Terms = () => {
             </h2>
             <div className="space-y-3">
               <ul className="list-disc pl-5 space-y-2">
-                <li>User-submitted data is retained indefinitely unless deletion is requested</li>
-                <li>Aggregated statistics may be retained permanently without personal identifiers</li>
-                <li>Users may request data deletion by contacting the service administrators</li>
+                <li>
+                  User-submitted data is retained indefinitely unless deletion
+                  is requested
+                </li>
+                <li>
+                  Aggregated statistics may be retained permanently without
+                  personal identifiers
+                </li>
+                <li>
+                  Users may request data deletion by contacting the service
+                  administrators
+                </li>
               </ul>
             </div>
           </section>
 
           <div className="p-4 bg-gray-700 rounded-lg border border-yellow-400">
-            <p className="font-bold text-yellow-300 mb-2">IMPORTANT DISCLAIMERS:</p>
+            <p className="font-bold text-yellow-300 mb-2">
+              IMPORTANT DISCLAIMERS:
+            </p>
             <div className="space-y-3">
               <div className="flex items-start">
                 <svg
@@ -258,7 +313,10 @@ const Terms = () => {
                   />
                 </svg>
                 <p className="text-white">
-                  This Service is <span className="font-bold">not affiliated</span> with Steam, Valve Corporation, or Kinetic Games. All game data belongs to their respective owners.
+                  This Service is{" "}
+                  <span className="font-bold">not affiliated</span> with Steam,
+                  Valve Corporation, or Kinetic Games. All game data belongs to
+                  their respective owners.
                 </p>
               </div>
               <div className="flex items-start">
@@ -276,7 +334,9 @@ const Terms = () => {
                   />
                 </svg>
                 <p className="text-white">
-                  The Service is provided "as-is" without warranties of any kind. We do not guarantee accuracy, completeness, or reliability of any statistics.
+                  The Service is provided "as-is" without warranties of any
+                  kind. We do not guarantee accuracy, completeness, or
+                  reliability of any statistics.
                 </p>
               </div>
             </div>
@@ -284,10 +344,12 @@ const Terms = () => {
 
           <div className="text-center py-6 border-t border-gray-700 mt-6">
             <p className="text-sm text-gray-400">
-              By using Phas Stats, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
+              By using Phas Stats, you acknowledge that you have read,
+              understood, and agree to be bound by these Terms of Service.
             </p>
             <p className="text-xs text-gray-500 mt-4">
-              For questions about these Terms, please contact the service administrators.
+              For questions about these Terms, please contact the service
+              administrators.
             </p>
           </div>
         </div>

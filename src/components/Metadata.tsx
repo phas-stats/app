@@ -35,8 +35,7 @@ export const mainMetadata: Metadata = {
 
   authors: [
     {
-      name: "complicat9d",
-      url: "https://github.com/complicat9d",
+      name: "complicat9d"
     },
   ],
 

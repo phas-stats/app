@@ -13,8 +13,7 @@ export function JsonLd() {
     operatingSystem: "Web Browser",
     author: {
       "@type": "Person",
-      name: "complicat9d",
-      url: "https://github.com/complicat9d",
+      name: "complicat9d"
     },
     sameAs: ["https://reddit.com/r/phasstats"],
     keywords: "Phasmophobia, statistics, gaming, leaderboards, achievements",

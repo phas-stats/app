@@ -69,6 +69,7 @@ export default function Leaderboard() {
       <SEO
         title="Leaderboard - Phas Stats"
         description={`Global leaderboard page of Phasmophobia players. Compare your statistics with other ${leaderboardResponse?.pagination.total} users`}
+        canonicalUrl="/leaderboard"
       />
       <div className="max-w-6xl mx-auto p-4 md:p-8 text-white">
         <h1 className="text-3xl font-bold mb-8 text-center">Leaderboard</h1>

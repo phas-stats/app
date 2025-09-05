@@ -196,6 +196,7 @@ const FileUpload = () => {
       <SEO
         title="File Upload - Phas Stats"
         description="Upload your Phasmophobia save file to track and analyze your gameplay statistics and achievements."
+        canonicalUrl="/file-upload"
       />
       <div className="flex flex-col items-center justify-center min-h-screen px-4 bg-gray-900">
         <div className="w-full max-w-3xl bg-gray-800 rounded-lg shadow-lg overflow-hidden">

@@ -16,6 +16,7 @@ const FailedSteamAuthContent: React.FC = () => {
       <SEO
         title="Auth Failed - Phas Stats"
         description="Failed to authenticate with Steam"
+        canonicalUrl="/auth/failed"
       />
       <div className="flex flex-col items-center justify-center min-h-screen px-4 bg-gray-900">
         <div className="w-full max-w-md bg-gray-800 rounded-lg shadow-lg p-8">

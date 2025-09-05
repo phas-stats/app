@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Dev Logs",
   description: "The development logs of the Phas Stas website.",
-  keywords: "privacy policy, data collection, Phasmophobia privacy, user data",
 };
 
 interface PlannedItem {
@@ -24,7 +23,7 @@ const logsData: LogEntryData[] = [
   {
     version: "1.0",
     title: "Initial Launch",
-    date: "09-08-25",
+    date: "06-09-25",
     description:
       "This is the launching version of this website. The website implements these basic functionalities:",
     features: [

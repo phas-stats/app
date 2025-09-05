@@ -6,10 +6,9 @@ import SEO from "@/components/SEO";
 
 const FAQ = () => {
   useEffect(() => {
-    // Check for hash in URL after component mounts
     const hash = window.location.hash;
     if (hash) {
-      const id = hash.substring(1); // Remove the # symbol
+      const id = hash.substring(1);
       setTimeout(() => scrollToId(id), 100);
     }
   }, []);
@@ -19,6 +18,7 @@ const FAQ = () => {
       <SEO
         title="FAQ - Phas Stats"
         description="Frequently Asked Questions for Phas Stats website"
+        canonicalUrl="/faq"
       />
       <div className="max-w-4xl mx-auto p-6 sm:p-8 bg-gray-900 rounded-xl shadow-2xl border border-gray-700 my-12">
         <div className="text-center mb-8">

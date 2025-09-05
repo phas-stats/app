@@ -23,6 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <meta name="google-site-verification" content="6SC8yWjpMxM2e9sqS5kNf7lMQEmXtuK9kH9Ds34PneE" />
       <body className="bg-gray-900">
         <ReactQueryProvider>
           <AuthProvider>

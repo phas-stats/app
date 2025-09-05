@@ -225,8 +225,7 @@ const Privacy = () => {
                 advertising cookies
               </li>
               <li>
-                <strong>No Third-Party Cookies:</strong> All cookies are
-                first-party and service-essential
+                <strong>Third-Party Cookies:</strong> Only cookies from Steam for authentication are used
               </li>
             </ul>
           </section>
@@ -251,7 +250,7 @@ const Privacy = () => {
             <p>We maintain strict controls over data sharing:</p>
             <ul className="space-y-3 list-disc pl-5 mt-3">
               <li>
-                Aggregated statistics may be published for community analysis
+                Aggregated anonymous statistics may be published for community analysis
               </li>
               <li>
                 Data may be disclosed if required by law or to protect our

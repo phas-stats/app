@@ -52,7 +52,6 @@ export default function Home() {
     title: React.ReactNode;
     subtitle: string;
   } | null>(null);
-  const [showLoginForm, setShowLoginForm] = useState(false);
 
   const { data: userCountData } = useQuery({
     queryKey: ["userCount"],
