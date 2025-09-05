@@ -24,6 +24,8 @@ app.use(
       "http://localhost",
       "http://phas-stats.dedyn.io",
       "https://phas-stats.dedyn.io",
+      "http://phas-stats.com",
+      "https://phas-stats.com",
     ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
