@@ -13,7 +13,7 @@ import OverallStatsSection from "@/components/OverallStatsSection";
 import { useLayoutContext } from "@/providers/Layout";
 
 const welcomeMessages = (
-  count: React.ReactNode
+  count: number | undefined
 ): { title: React.ReactNode; subtitle: string }[] => [
   {
     title: "Check your Phasmophobia stats with ease.",
@@ -26,7 +26,15 @@ const welcomeMessages = (
       "Track your ghost hunting accomplishments and survival metrics all in one detailed dashboard.",
   },
   {
-    title: <>Join {count === 0 ? "Our Community of" : count} Hunters!</>,
+    title: (
+      <>
+        Join{" "}
+        {count === undefined || count === 0 || count > 100
+          ? "Our Community of"
+          : <AnimatedCounter end={count} />}{" "}
+        Hunters!
+      </>
+    ),
     subtitle:
       "Become part of our growing community. Upload your stats and see how you compare to players worldwide.",
   },
@@ -52,11 +60,9 @@ export default function Home() {
   });
 
   useEffect(() => {
-    const messages = welcomeMessages(
-      userCountData?.count ? <AnimatedCounter end={userCountData.count} /> : "?"
-    );
+    const messages = welcomeMessages(userCountData?.count);
     const storedIndex = sessionStorage.getItem("welcomeMessageIndex");
-
+  
     if (storedIndex) {
       setWelcome(messages[parseInt(storedIndex, 10)]);
     } else {
