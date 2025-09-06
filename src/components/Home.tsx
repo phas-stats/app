@@ -275,7 +275,7 @@ export default function Home() {
                   Submit
                 </button>
                 {error && (
-                  <div className="mt-4 p-3 bg-red-900/50 border border-red-700 rounded text-red-300">
+                  <div className="mt-4 p-3 bg-red-900/50 border border-red-700 rounded text-red-300 text-sm md:text-base break-words">
                     {error}
                   </div>
                 )}
@@ -345,7 +345,7 @@ export default function Home() {
                 Submit
               </button>
               {error && (
-                <div className="mt-4 p-3 bg-red-900/50 border border-red-700 rounded text-red-300">
+                <div className="mt-4 p-3 bg-red-900/50 border border-red-700 rounded text-red-300 text-sm break-words">
                   {error}
                 </div>
               )}

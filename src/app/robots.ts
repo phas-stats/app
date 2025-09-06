@@ -1,5 +1,4 @@
 import { MetadataRoute } from "next";
-import { config } from "@/config";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -14,10 +13,11 @@ export default function robots(): MetadataRoute.Robots {
           "/terms",
           "/profile/*",
           "/devlogs",
+          "/assets_use"
         ],
         disallow: ["/auth/*", "/file-upload", "/api/*", "/_next/*", "/admin/*"],
       },
     ],
-    sitemap: `${config.SITE_DOMAIN}/sitemap.xml`,
+    sitemap: `${process.env.NEXT_SITE_DOMAIN}/sitemap.xml`,
   };
 }
