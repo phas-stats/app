@@ -13,7 +13,7 @@ export const mainMetadata: Metadata = {
   keywords:
     "Phasmophobia stats, ghost hunting statistics, Phasmophobia tracker, gaming achievements, leaderboards, ghost types, evidence tracking, gameplay analytics",
   icons: {
-    icon: "/logo.jpg",
+    icon: "/og-image.jpg",
   },
   openGraph: {
     title: "Phas Stats - Ultimate Phasmophobia Statistics Tracker",

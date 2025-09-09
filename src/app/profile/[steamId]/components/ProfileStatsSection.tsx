@@ -1,10 +1,11 @@
 import LegacyBadge from "./LegacyBadge";
-import StatCard from "../../../../components/StatCard";
-import BarChart from "../../../../components/BarChart";
-import DonutChart from "../../../../components/DonutChart";
-import { JSX } from "react";
-import { getBoneName } from "../../../../utils/mapping/bones";
-import { processMapData } from "../../../../utils/mapping/maps";
+import StatCard from "@/components/StatCard";
+import BarChart from "@/components/BarChart";
+import DonutChart from "@/components/DonutChart";
+import { JSX, useState } from "react";
+import { getBoneName } from "@/utils/mapping/bones";
+import { processMapData } from "@/utils/mapping/maps";
+import { formatNumber } from "@/utils/formatNumber";
 
 // Convert number to Latin numerals
 const toLatinNumeral = (num: number): string => {
@@ -50,21 +51,14 @@ interface ProfileStatsSectionProps {
 export function ProfileStatsSection({
   stats,
 }: ProfileStatsSectionProps): JSX.Element {
-  // Helper function to format time in hours
+  const [hoveredElement, setHoveredElement] = useState<{
+    mapId: string;
+    type: "count";
+  } | null>(null);
+
   const formatTime = (seconds: number) => {
     const hours = seconds / 3600;
     return `${hours.toFixed(1)}h`;
-  };
-
-  // Helper function to format large numbers
-  const formatNumber = (num: number) => {
-    if (num >= 1000000) {
-      return `${(num / 1000000).toFixed(1)}M`;
-    }
-    if (num >= 1000) {
-      return `${(num / 1000).toFixed(1)}K`;
-    }
-    return Number.isInteger(num) ? num : num.toFixed(1);
   };
 
   // Prepare ghost data for histogram
@@ -594,8 +588,31 @@ export function ProfileStatsSection({
                       </h4>
                       <div className="flex justify-between items-end">
                         <div className="flex flex-col">
-                          <span className="text-blue-300 font-bold text-lg leading-none">
+                          <span
+                            className="text-blue-300 font-bold text-lg leading-none relative"
+                            onMouseEnter={() =>
+                              setHoveredElement({
+                                mapId: map.id,
+                                type: "count",
+                              })
+                            }
+                            onMouseLeave={() => setHoveredElement(null)}
+                            onTouchStart={() =>
+                              setHoveredElement({
+                                mapId: map.id,
+                                type: "count",
+                              })
+                            }
+                            onTouchEnd={() => setHoveredElement(null)}
+                          >
                             {formatNumber(map.count)}
+                            {hoveredElement?.mapId === map.id &&
+                              hoveredElement?.type === "count" && (
+                                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-900 text-white text-sm rounded-md shadow-lg z-10 whitespace-nowrap">
+                                  {map.count.toLocaleString()}
+                                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-900" />
+                                </div>
+                              )}
                           </span>
                           <span className="text-gray-300 text-xs">
                             contracts

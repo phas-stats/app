@@ -10,9 +10,11 @@ import {
 } from "../../interfaces";
 
 export const APIWrapper = {
-  baseURI: '/api',
-  
-  // leave steamId: string as is, for compatability on page Home.tsx
+  baseURI:
+    typeof window === "undefined"
+      ? `http://${process.env.API_HOST}:${process.env.API_PORT}/api`
+      : "/api",
+
   async getSteamUser(steamId: string, appId: number) {
     const queryParams = new URLSearchParams({
       steamId: steamId,
@@ -145,6 +147,7 @@ export const APIWrapper = {
     try {
       response = await fetch(url, options);
     } catch (error) {
+      console.error("Network error:", error);
       throw new AppError(
         "An unexpected network error occurred",
         HttpCode.INTERNAL_SERVER_ERROR

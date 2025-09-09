@@ -10,10 +10,24 @@ export async function generateMetadata({
   params: Promise<{ steamId: string }>;
 }): Promise<Metadata> {
   try {
-    // Await the params promise first
     const resolvedParams = await params;
     const steamId = resolvedParams.steamId;
+
+    // console.log("Generating metadata for Steam ID:", steamId);
+    // const queryParams = new URLSearchParams({
+    //   steamId: steamId.toString(),
+    //   appId: config.APP_ID.toString(),
+    // });
+
+    // const response = await fetch(`http://localhost:5173/api/user?${queryParams}`);
+    
+    // if (!response.ok) {
+    //   throw new Error(`API responded with status ${response.status}`);
+    // }
+    
+    // const user = await response.json(); // Parse the JSON response
     const user = await APIWrapper.getUser(BigInt(steamId), config.APP_ID);
+    console.log("User data:", user);
 
     return {
       ...mainMetadata,
@@ -24,13 +38,18 @@ export async function generateMetadata({
       },
     };
   } catch (error) {
+    console.error("Error generating metadata:", error);
+
+    // Get the steamId from params for fallback
     const resolvedParams = await params;
+    const steamId = resolvedParams.steamId;
+
     return {
       ...mainMetadata,
       title: `User Profile - Phas Stats`,
       description: `Phasmophobia player statistics`,
       alternates: {
-        canonical: `/profile/${resolvedParams.steamId}`,
+        canonical: `/profile/${steamId}`,
       },
     };
   }

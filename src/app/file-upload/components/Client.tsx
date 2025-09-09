@@ -105,9 +105,9 @@ const FileUpload = () => {
       setSuccess(
         "File uploaded and saved successfully! Redirecting to profile..."
       );
-      // setTimeout(() => {
-      //   window.location.href = `/profile/${steamId.toString()}`;
-      // }, 3000);
+      setTimeout(() => {
+        window.location.href = `/profile/${steamId.toString()}`;
+      }, 2000);
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : "An unknown error occurred.";

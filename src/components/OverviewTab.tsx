@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { OverallPhasmophobiaStats } from "@/interfaces";
-import StatCard from "./StatCard";
 import { formatNumber } from "../utils/formatNumber";
 import { getBoneName } from "../utils/mapping/bones";
 import { processMapData } from "../utils/mapping/maps";
+import StatCard from "./StatCard";
 
 // Parse camelCase strings to readable format
 const parseCamelCase = (str: string): string => {
@@ -21,6 +22,11 @@ interface OverviewTabProps {
 }
 
 export default function OverviewTab({ stats }: OverviewTabProps) {
+    const [hoveredElement, setHoveredElement] = useState<{
+      mapId: string;
+      type: "count";
+    } | null>(null);
+
   // Prepare ghost data for histogram
   const ghostData = Object.entries(stats.ghosts).map(([ghost, count]) => ({
     ghost: parseCamelCase(ghost),
@@ -89,9 +95,7 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
     <div className="space-y-6">
       {/* Key Metrics */}
       <div className="bg-gray-800 rounded-lg p-6">
-        <h2 className="text-xl font-semibold mb-4">
-          Community Metrics
-        </h2>
+        <h2 className="text-xl font-semibold mb-4">Community Metrics</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             label="Total Contracts"
@@ -130,8 +134,7 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
               stats.ghostsIdentified + stats.ghostsMisidentified > 0
                 ? (
                     (stats.ghostsIdentified /
-                      (stats.ghostsIdentified +
-                        stats.ghostsMisidentified)) *
+                      (stats.ghostsIdentified + stats.ghostsMisidentified)) *
                     100
                   ).toFixed(1)
                 : 0
@@ -158,9 +161,7 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="bg-gray-800 rounded-lg p-6">
-          <h3 className="text-lg font-medium mb-4">
-            Top 5 Ghosts Encountered
-          </h3>
+          <h3 className="text-lg font-medium mb-4">Top 5 Ghosts Encountered</h3>
           <div className="space-y-3">
             {topGhosts.map((ghost, index) => (
               <div key={ghost.ghost} className="flex items-center">
@@ -179,8 +180,7 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
                       className="bg-blue-500 h-2 rounded-full"
                       style={{
                         width: `${
-                          (ghost.count / (mostCommonGhost?.count || 1)) *
-                          100
+                          (ghost.count / (mostCommonGhost?.count || 1)) * 100
                         }%`,
                       }}
                     ></div>
@@ -192,9 +192,7 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
         </div>
 
         <div className="bg-gray-800 rounded-lg p-6">
-          <h3 className="text-lg font-medium mb-4">
-            Top 5 Deadliest Ghosts
-          </h3>
+          <h3 className="text-lg font-medium mb-4">Top 5 Deadliest Ghosts</h3>
           <div className="space-y-3">
             {topDeadlyGhosts.map((ghost, index) => (
               <div key={ghost.ghost} className="flex items-center">
@@ -227,7 +225,10 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
           <h3 className="text-lg font-medium mb-4">Top 3 Most Played Maps</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {top3Maps.map((map, index) => (
-              <div key={map.id} className="bg-gray-700 rounded-lg overflow-hidden group cursor-pointer transform transition-all duration-300 hover:scale-105">
+              <div
+                key={map.id}
+                className="bg-gray-700 rounded-lg overflow-hidden group cursor-pointer transform transition-all duration-300 hover:scale-105"
+              >
                 <div className="relative aspect-video">
                   <img
                     src={map.imageUrl}
@@ -235,8 +236,8 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
                     className="w-full h-full object-cover transition-all duration-300 filter brightness-75 group-hover:brightness-100"
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
-                      target.style.display = 'none';
-                      target.nextElementSibling?.classList.remove('hidden');
+                      target.style.display = "none";
+                      target.nextElementSibling?.classList.remove("hidden");
                     }}
                   />
                   <div className="hidden absolute inset-0 bg-gray-600">
@@ -256,8 +257,31 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
                       </h4>
                       <div className="flex justify-between items-end">
                         <div className="flex flex-col">
-                          <span className="text-blue-300 font-bold text-lg leading-none">
+                          <span
+                            className="text-blue-300 font-bold text-lg leading-none relative"
+                            onMouseEnter={() =>
+                              setHoveredElement({
+                                mapId: map.id,
+                                type: "count",
+                              })
+                            }
+                            onMouseLeave={() => setHoveredElement(null)}
+                            onTouchStart={() =>
+                              setHoveredElement({
+                                mapId: map.id,
+                                type: "count",
+                              })
+                            }
+                            onTouchEnd={() => setHoveredElement(null)}
+                          >
                             {formatNumber(map.count)}
+                            {hoveredElement?.mapId === map.id &&
+                              hoveredElement?.type === "count" && (
+                                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-900 text-white text-sm rounded-md shadow-lg z-10 whitespace-nowrap">
+                                  {map.count.toLocaleString()}
+                                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-900" />
+                                </div>
+                              )}
                           </span>
                           <span className="text-gray-300 text-xs">
                             contracts
@@ -265,7 +289,10 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
                         </div>
                         <div className="text-right">
                           <span className="text-yellow-300 font-semibold text-sm">
-                            {totalMapsPlayed > 0 ? ((map.count / totalMapsPlayed) * 100).toFixed(1) : 0}%
+                            {totalMapsPlayed > 0
+                              ? ((map.count / totalMapsPlayed) * 100).toFixed(1)
+                              : 0}
+                            %
                           </span>
                         </div>
                       </div>
