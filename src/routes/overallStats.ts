@@ -7,7 +7,7 @@ import logger from "../utils/logger";
 export default (pool: Pool) => {
   const router = Router();
 
-    router.get("/", async (_req: Request, res: Response) => {
+  router.get("/", async (_req: Request, res: Response) => {
     try {
       logger.info("Fetching overall Phasmophobia stats");
       const result = await OverallPhasmophobiaStatsDAL(pool).get();

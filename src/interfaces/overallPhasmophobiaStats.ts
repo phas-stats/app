@@ -14,6 +14,7 @@ export interface OverallPhasmophobiaStats {
   timesRevived: number;
   itemsBought: number;
   itemsLost: number;
+  maps: Record<string, number>;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -33,4 +34,5 @@ export interface OverallPhasmophobiaStatsData {
   timesRevived: number;
   itemsBought: number;
   itemsLost: number;
+  maps: Record<string, number>;
 }

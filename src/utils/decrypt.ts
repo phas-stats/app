@@ -31,11 +31,15 @@ export function decryptSaveFile(data: Buffer): any {
     ]);
 
     const decodedText = new TextDecoder().decode(decrypted);
-
-    const regex = /"playedMaps"(\s|)\:(\s){\s*.*\s*.*\s*.\s*.*\s*/;
-    const fixedText = decodedText.replace(regex, "");
-
-    return JSON.parse(fixedText);
+    
+    // Fix the malformed JSON by quoting all numeric keys
+    const fixedJson = decodedText.replace(/"value"\s*:\s*{([^}]*)}/g, (match, inner) => {
+      // Quote all numeric keys in the dictionary value
+      const fixedInner = inner.replace(/(\d+):/g, '"$1":');
+      return `"value": {${fixedInner}}`;
+    });
+    
+    return JSON.parse(fixedJson);
   } catch (e) {
     logger.warn(`An error occurred while decrypting a save file: ${e instanceof Error ?  e.message : null}`)
     throw new AppError(

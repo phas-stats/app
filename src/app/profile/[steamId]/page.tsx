@@ -106,7 +106,7 @@ export default function Profile() {
               <div className="w-full max-w-xs">
                 <button
                   onClick={() => router.push("/file-upload")}
-                  className="w-full mb-3 p-3 rounded-md bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 transition-all flex justify-center items-center font-medium shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                  className="w-full mb-3 p-3 rounded-md bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 transition-all flex justify-center items-center font-medium shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

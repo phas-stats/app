@@ -38,6 +38,16 @@ export default function Footer() {
                     </span>
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    href="/status"
+                    className="text-gray-300 hover:text-blue-400 transition-colors duration-200 flex items-center justify-center md:justify-start"
+                  >
+                    <span className="hover:translate-x-1 transition-transform">
+                      System Health
+                    </span>
+                  </Link>
+                </li>
               </ul>
             </div>
 

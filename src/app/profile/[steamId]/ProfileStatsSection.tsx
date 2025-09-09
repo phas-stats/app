@@ -3,6 +3,8 @@ import StatCard from "../../../components/StatCard";
 import BarChart from "../../../components/BarChart";
 import DonutChart from "../../../components/DonutChart";
 import { JSX } from "react";
+import { getBoneName } from "../../../utils/mapping/bones";
+import { processMapData } from "../../../utils/mapping/maps";
 
 // Convert number to Latin numerals
 const toLatinNumeral = (num: number): string => {
@@ -32,23 +34,7 @@ const toLatinNumeral = (num: number): string => {
 // Parse camelCase strings to readable format
 const parseCamelCase = (str: string): string => {
   if (str.startsWith("Bone")) {
-    const boneMapping: Record<string, string> = {
-      Bone0: "Femur",
-      Bone1: "Foot",
-      Bone2: "Fibula",
-      Bone3: "Hand",
-      Bone4: "Humerus",
-      Bone5: "Jaw",
-      Bone6: "Pelvis",
-      Bone7: "Radius",
-      Bone8: "Ribcage",
-      Bone9: "Scapula",
-      Bone10: "Skull",
-      Bone11: "Spine",
-      Bone12: "Ulna",
-    };
-
-    return boneMapping[str] || `Bone #${str.replace("Bone", "")}`;
+    return getBoneName(str);
   }
 
   return str
@@ -177,6 +163,19 @@ export function ProfileStatsSection({
     { name: "Ghost", value: stats.FoundMonkeyWishGhost?.value || 0 },
     { name: "Knowledge", value: stats.FoundMonkeyWishKnowledge?.value || 0 },
   ].filter((item) => item.value > 0);
+
+  // Prepare maps data from playedMaps
+  const mapsData = stats.playedMaps?.value
+    ? processMapData(stats.playedMaps.value)
+    : [];
+
+  // Calculate total maps played
+  const totalMapsPlayed = mapsData.reduce((sum, map) => sum + map.count, 0);
+
+  // Find most and least played maps
+  const mostPlayedMap = mapsData.length > 0 ? mapsData[0] : null;
+  const leastPlayedMap =
+    mapsData.length > 0 ? mapsData[mapsData.length - 1] : null;
 
   return (
     <div className="space-y-4">
@@ -329,7 +328,7 @@ export function ProfileStatsSection({
           </div>
           <div className="bg-gray-700 p-4 rounded-lg">
             <h3 className="text-lg font-medium mb-2">Least Common Ghost</h3>
-            <p className="text-2xl font-bold text-yellow-400">
+            <p className="text-2xl font-bold text-blue-400">
               {leastCommonGhost?.ghost || "None"}
             </p>
             <p className="text-gray-400">
@@ -533,6 +532,89 @@ export function ProfileStatsSection({
           />
         </div>
       </div>
+
+      {/* Maps Statistics Section */}
+      {mapsData.length > 0 && (
+        <div className="bg-gray-800 rounded-lg p-6 ">
+          <h2 className="text-xl font-semibold mb-4">Maps Statistics</h2>
+
+          {/* Maps Highlights */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+            {mostPlayedMap && (
+              <div className="bg-gray-700 p-4 rounded-lg">
+                <h3 className="text-lg font-medium mb-2">Most Played Map</h3>
+                <p className="text-2xl font-bold text-green-400">
+                  {mostPlayedMap.name}
+                </p>
+                <p className="text-gray-400">
+                  ({formatNumber(mostPlayedMap.count)} times)
+                </p>
+              </div>
+            )}
+            {leastPlayedMap && (
+              <div className="bg-gray-700 p-4 rounded-lg">
+                <h3 className="text-lg font-medium mb-2">Least Played Map</h3>
+                <p className="text-2xl font-bold text-blue-400">
+                  {leastPlayedMap.name}
+                </p>
+                <p className="text-gray-400">
+                  ({formatNumber(leastPlayedMap.count)} times)
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Maps Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {mapsData.map((map) => (
+              <div
+                key={map.id}
+                className="bg-gray-700 rounded-lg overflow-hidden group cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-xl"
+              >
+                <div className="relative aspect-video">
+                  <img
+                    src={map.imageUrl}
+                    alt={map.name}
+                    className="w-full h-full object-cover transition-all duration-300 filter brightness-75 group-hover:brightness-100"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = "none";
+                      target.nextElementSibling?.classList.remove("hidden");
+                    }}
+                  />
+                  <div className="hidden absolute inset-0 bg-gray-600">
+                    <div className="flex items-center justify-center h-full">
+                      <span className="text-gray-400 text-sm">No Image</span>
+                    </div>
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-all duration-300 group-hover:from-black/60">
+                    <div className="absolute bottom-0 left-0 right-0 p-3">
+                      <h4 className="text-white font-semibold text-sm mb-2 leading-tight line-clamp-2">
+                        {map.name}
+                      </h4>
+                      <div className="flex justify-between items-end">
+                        <div className="flex flex-col">
+                          <span className="text-blue-300 font-bold text-lg leading-none">
+                            {formatNumber(map.count)}
+                          </span>
+                          <span className="text-gray-300 text-xs">
+                            contracts
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          <span className="text-yellow-300 font-semibold text-sm">
+                            {((map.count / totalMapsPlayed) * 100).toFixed(1)}%
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Donut Charts Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">

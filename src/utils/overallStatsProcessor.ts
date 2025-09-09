@@ -71,6 +71,14 @@ export function processUserStatsForOverallStats(
   const itemsBought = userData.itemsBought?.value || 0;
   const itemsLost = userData.itemsLost?.value || 0;
 
+  // Extract maps data
+  const maps: Record<string, number> = {};
+  if (userData.playedMaps?.value) {
+    Object.entries(userData.playedMaps.value).forEach(([mapId, count]) => {
+      maps[mapId] = count as number;
+    });
+  }
+
   return {
     moneyEarned,
     moneySpent,
@@ -86,5 +94,6 @@ export function processUserStatsForOverallStats(
     timesRevived,
     itemsBought,
     itemsLost,
+    maps,
   };
 }

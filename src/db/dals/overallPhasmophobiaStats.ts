@@ -58,6 +58,7 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
         (currentStats.timesRevived || 0) + (stats.timesRevived || 0),
       itemsBought: (currentStats.itemsBought || 0) + (stats.itemsBought || 0),
       itemsLost: (currentStats.itemsLost || 0) + (stats.itemsLost || 0),
+      maps: mergeJsonObjects(currentStats.maps, stats.maps),
     };
 
     // Sanitize NaN values
@@ -82,6 +83,7 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
         : mergedStats.timesRevived,
       itemsBought: isNaN(mergedStats.itemsBought) ? 0 : mergedStats.itemsBought,
       itemsLost: isNaN(mergedStats.itemsLost) ? 0 : mergedStats.itemsLost,
+      maps: mergedStats.maps,
     };
 
     // Update the database using the ID from currentStats
@@ -101,8 +103,9 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
           times_revived = $12,
           items_bought = $13,
           items_lost = $14,
+          maps = $15,
           updated_at = NOW()
-        WHERE id = $15
+        WHERE id = $16
         RETURNING *
       `;
 
@@ -121,6 +124,7 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
       sanitizedStats.timesRevived,
       sanitizedStats.itemsBought,
       sanitizedStats.itemsLost,
+      JSON.stringify(sanitizedStats.maps),
       currentStats.id, // Use the actual ID from the record
     ]);
 
@@ -142,6 +146,7 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
       timesRevived: parseInt(dbStats.times_revived),
       itemsBought: parseInt(dbStats.items_bought),
       itemsLost: parseInt(dbStats.items_lost),
+      maps: dbStats.maps,
       createdAt: dbStats.created_at || null,
       updatedAt: dbStats.updated_at || null,
     };
@@ -165,6 +170,7 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
           times_revived as "timesRevived",
           items_bought as "itemsBought",
           items_lost as "itemsLost",
+          maps,
           created_at as "createdAt",
           updated_at as "updatedAt"
         FROM overall_phasmophobia_stats
@@ -194,6 +200,7 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
       timesRevived: parseInt(row.timesRevived),
       itemsBought: parseInt(row.itemsBought),
       itemsLost: parseInt(row.itemsLost),
+      maps: row.maps,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
     };
