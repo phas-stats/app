@@ -2,6 +2,7 @@
 import { Metadata } from "next";
 import { config } from "@/config";
 
+const url = config.SITE_DOMAIN;
 export const mainMetadata: Metadata = {
   title: {
     template: "%s - Phas Stats",
@@ -21,10 +22,10 @@ export const mainMetadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Phas Stats",
-    url: config.SITE_DOMAIN,
+    url: url,
     images: [
       {
-        url: `${config.SITE_DOMAIN}/og-image.jpg`,
+        url: `${url}/og-image.jpg`,
         alt: "Phas Stats - Comprehensive Phasmophobia Statistics Dashboard",
         width: 1200,
         height: 630,
@@ -39,7 +40,7 @@ export const mainMetadata: Metadata = {
     },
   ],
 
-  metadataBase: new URL(config.SITE_DOMAIN),
+  metadataBase: new URL(url),
 
   robots: {
     index: true,

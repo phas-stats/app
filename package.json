@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "build:be": "tsc -p tsconfig.be.json",
-    "be": "npx ts-node -P tsconfig.be.json src/server.ts"
+    "be": "nodemon --watch src --ext ts,json --ignore nothing --exec \"npx ts-node -P tsconfig.be.json src/server.ts\"",
+    "migrate:make": "TS_NODE_PROJECT=tsconfig.be.json npx knex migrate:make --knexfile=src/knexfile.ts",
+    "migrate:latest": "TS_NODE_PROJECT=tsconfig.be.json npx knex migrate:latest --knexfile=src/knexfile.ts",
+    "seed:make": "TS_NODE_PROJECT=tsconfig.be.json npx knex seed:make --knexfile=src/knexfile.ts",
+    "seed:run": "TS_NODE_PROJECT=tsconfig.be.json npx knex seed:run --knexfile=src/knexfile.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.85.5",
@@ -54,6 +58,7 @@
     "apexcharts": "^5.3.4",
     "country-flag-icons": "^1.5.19",
     "eslint": "^9",
+    "nodemon": "^3.1.10",
     "react-apexcharts": "^1.7.0",
     "react-icons": "^5.5.0",
     "tailwindcss": "^4.1.13",

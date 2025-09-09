@@ -12,13 +12,14 @@ export const AppContext = React.createContext<AppContextType>({
   setAppId: () => {},
 });
 
-export const AppContextProvider = ({ children }: { children: ReactNode }) => {
-  const [appId, setAppId] = useState<number>(0);
-
-  useEffect(() => {
-    const initialAppId = 739630;
-    setAppId(initialAppId);
-  }, []);
+export const AppContextProvider = ({ 
+  children, 
+  defaultAppId 
+}: { 
+  children: ReactNode;
+  defaultAppId: number;
+}) => {
+  const [appId, setAppId] = useState<number>(defaultAppId);
 
   return (
     <AppContext.Provider value={{ appId, setAppId }}>

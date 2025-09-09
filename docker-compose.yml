@@ -65,8 +65,8 @@ services:
     networks:
       - app-network
     command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus' 
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
 
   migrate:
     build:
@@ -82,7 +82,7 @@ services:
       - .env
     networks:
       - app-network
-  
+
   pg_backup:
     image: prodrigestivill/postgres-backup-local
     depends_on:
@@ -117,8 +117,7 @@ services:
     env_file:
       - .env
     healthcheck:
-      test:
-        ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10

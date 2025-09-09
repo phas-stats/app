@@ -11,27 +11,26 @@ interface SlidingMenuProps {
 
 export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isFirstVisit, setIsFirstVisit] = useState(false);
+  const [showGlow, setShowGlow] = useState(false);
   const { isAuth, steamId, logout } = useAuth();
 
-  // Check if it's the user's first visit
   useEffect(() => {
-    const hasVisitedBefore = sessionStorage.getItem("hasVisitedBefore");
+    const lastShown = localStorage.getItem("menuGlowLastShown");
+    const now = Date.now();
+    const oneWeek = 7 * 24 * 60 * 60 * 1000;
 
-    if (!hasVisitedBefore) {
-      setIsFirstVisit(true);
-      sessionStorage.setItem("hasVisitedBefore", "true");
+    if (!lastShown || now - parseInt(lastShown) > oneWeek) {
+      setShowGlow(true);
+      localStorage.setItem("menuGlowLastShown", now.toString());
 
-      // Remove the glow effect after 5 seconds
       const timer = setTimeout(() => {
-        setIsFirstVisit(false);
+        setShowGlow(false);
       }, 2 * 60 * 1000);
 
       return () => clearTimeout(timer);
     }
   }, []);
 
-  // Close menu when clicking outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -47,7 +46,6 @@ export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Notify parent when menu state changes
   useEffect(() => {
     if (onToggle) {
       onToggle(isOpen);
@@ -59,6 +57,11 @@ export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
     setIsOpen(false);
   };
 
+  const handleMenuToggle = () => {
+    setIsOpen(!isOpen);
+    setShowGlow(false);
+  };
+
   return (
     <>
       {/* Menu Toggle Button */}
@@ -66,15 +69,13 @@ export default function SlidingMenu({ onToggle }: SlidingMenuProps) {
         className={`menu-toggle fixed z-50 p-3 bg-gray-800 hover:bg-gray-700 rounded-full transition-all duration-300 
     ${isOpen ? "left-[calc(16rem-40px)]" : "left-4"} top-4
     ${
-      isFirstVisit
+      showGlow
         ? "ring-4 ring-blue-700 ring-opacity-80 shadow-lg shadow-blue-700/50 animate-pulse"
         : ""
     }`}
-        onClick={() => {
-          setIsOpen(!isOpen);
-          setIsFirstVisit(false); // Remove glow when clicked
-        }}
+        onClick={handleMenuToggle}
         style={{ overflow: "visible" }}
+        aria-label="Toggle menu"
       >
         <div className="relative w-6 h-6">
           <span

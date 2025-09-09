@@ -7,6 +7,7 @@ import LayoutComponent from "@/components/Layout";
 import { AuthProvider } from "@/providers/Auth";
 import { mainMetadata } from "@/components/Metadata";
 import { JsonLd } from "@/components/JsonLd";
+import { config } from "@/config";
 
 export const metadata = mainMetadata;
 
@@ -23,11 +24,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <meta name="google-site-verification" content="6SC8yWjpMxM2e9sqS5kNf7lMQEmXtuK9kH9Ds34PneE" />
+      <meta
+        name="google-site-verification"
+        content="6SC8yWjpMxM2e9sqS5kNf7lMQEmXtuK9kH9Ds34PneE"
+      />
       <body className="bg-gray-900">
         <ReactQueryProvider>
           <AuthProvider>
-            <AppContextProvider>
+            <AppContextProvider defaultAppId={config.APP_ID}>
               <LayoutProvider>
                 <LayoutComponent>
                   <JsonLd />

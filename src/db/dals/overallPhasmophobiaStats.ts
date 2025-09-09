@@ -17,15 +17,21 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
     }
 
     const mergeJsonObjects = (
-      current: Record<string, number>,
-      newData: Record<string, number>
+      current: Record<string, any>,
+      newData: Record<string, any>
     ) => {
       const merged = { ...current };
+      
       if (newData) {
         Object.entries(newData).forEach(([key, value]) => {
-          merged[key] = (merged[key] || 0) + value;
+          // Convert both values to numbers and handle NaN/undefined
+          const currentValue = Number(merged[key]) || 0;
+          const newValue = Number(value) || 0;
+          
+          merged[key] = currentValue + newValue;
         });
       }
+      
       return merged;
     };
 
@@ -125,7 +131,7 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
       sanitizedStats.itemsBought,
       sanitizedStats.itemsLost,
       JSON.stringify(sanitizedStats.maps),
-      currentStats.id, // Use the actual ID from the record
+      currentStats.id,
     ]);
 
     const dbStats = result.rows[0];
@@ -137,16 +143,16 @@ export const OverallPhasmophobiaStatsDAL = (pool: Pool) => ({
       ghostsIdentified: parseInt(dbStats.ghosts_identified),
       ghostsMisidentified: parseInt(dbStats.ghosts_misidentified),
       deaths: parseInt(dbStats.deaths),
-      ghosts: dbStats.ghosts,
-      ghostsKills: dbStats.ghosts_kills,
-      cursedItems: dbStats.cursed_items,
-      bones: dbStats.bones,
-      monkeyPawWishes: dbStats.monkey_paw_wishes,
-      tarotCards: dbStats.tarot_cards,
+      ghosts: typeof dbStats.ghosts === 'string' ? JSON.parse(dbStats.ghosts) : dbStats.ghosts,
+      ghostsKills: typeof dbStats.ghosts_kills === 'string' ? JSON.parse(dbStats.ghosts_kills) : dbStats.ghosts_kills,
+      cursedItems: typeof dbStats.cursed_items === 'string' ? JSON.parse(dbStats.cursed_items) : dbStats.cursed_items,
+      bones: typeof dbStats.bones === 'string' ? JSON.parse(dbStats.bones) : dbStats.bones,
+      monkeyPawWishes: typeof dbStats.monkey_paw_wishes === 'string' ? JSON.parse(dbStats.monkey_paw_wishes) : dbStats.monkey_paw_wishes,
+      tarotCards: typeof dbStats.tarot_cards === 'string' ? JSON.parse(dbStats.tarot_cards) : dbStats.tarot_cards,
       timesRevived: parseInt(dbStats.times_revived),
       itemsBought: parseInt(dbStats.items_bought),
       itemsLost: parseInt(dbStats.items_lost),
-      maps: dbStats.maps,
+      maps: typeof dbStats.maps === 'string' ? JSON.parse(dbStats.maps) : dbStats.maps,
       createdAt: dbStats.created_at || null,
       updatedAt: dbStats.updated_at || null,
     };

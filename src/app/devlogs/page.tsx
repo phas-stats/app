@@ -21,6 +21,19 @@ interface LogEntryData {
 
 const logsData: LogEntryData[] = [
   {
+    version: "1.1",
+    title: "Maps Integration & UI Improvements",
+    date: "09-09-25",
+    description:
+      "This update enhances the website with detailed map statistics and improves integration with external services.",
+    features: [
+      "Added processing and visualization of played maps for personal profiles",
+      "Added played maps statistics to the overall statistics page",
+      "Implemented integration with external services for services status monitoring",
+      "Various UI fixes and refinements for better user experience",
+    ],
+  },
+  {
     version: "1.0",
     title: "Initial Launch",
     date: "06-09-25",

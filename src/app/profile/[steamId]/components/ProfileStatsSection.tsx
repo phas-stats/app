@@ -1,10 +1,10 @@
 import LegacyBadge from "./LegacyBadge";
-import StatCard from "../../../components/StatCard";
-import BarChart from "../../../components/BarChart";
-import DonutChart from "../../../components/DonutChart";
+import StatCard from "../../../../components/StatCard";
+import BarChart from "../../../../components/BarChart";
+import DonutChart from "../../../../components/DonutChart";
 import { JSX } from "react";
-import { getBoneName } from "../../../utils/mapping/bones";
-import { processMapData } from "../../../utils/mapping/maps";
+import { getBoneName } from "../../../../utils/mapping/bones";
+import { processMapData } from "../../../../utils/mapping/maps";
 
 // Convert number to Latin numerals
 const toLatinNumeral = (num: number): string => {

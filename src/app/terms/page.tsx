@@ -4,7 +4,6 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "Terms of Service for Phas Stats - Understand the conditions and guidelines for using our Phas Stats service.",
-    
 };
 
 const Terms = () => {

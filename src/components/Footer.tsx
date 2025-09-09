@@ -40,11 +40,14 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/status"
+                    href={`https://status.${process.env.NEXT_PUBLIC_SITE_DOMAIN?.replace(
+                      "https://",
+                      ""
+                    )}`}
                     className="text-gray-300 hover:text-blue-400 transition-colors duration-200 flex items-center justify-center md:justify-start"
                   >
                     <span className="hover:translate-x-1 transition-transform">
-                      System Health
+                      System Status
                     </span>
                   </Link>
                 </li>

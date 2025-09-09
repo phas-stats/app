@@ -11,7 +11,7 @@ import {
 
 export const APIWrapper = {
   baseURI: '/api',
-
+  
   // leave steamId: string as is, for compatability on page Home.tsx
   async getSteamUser(steamId: string, appId: number) {
     const queryParams = new URLSearchParams({

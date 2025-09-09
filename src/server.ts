@@ -72,7 +72,7 @@ apiRouter.use("/overall-phasmophobia-stats", overallStatsRouter(pool));
 
 app.use("/api", apiRouter);
 
-app.get("/health", (_req: Request, res: Response) => {
+apiRouter.get("/health", (_req: Request, res: Response) => {
   res.status(200).json({ message: "OK" });
 });
 

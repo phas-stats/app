@@ -11,6 +11,10 @@ const baseSchema = z.object({
   SESSION_SECRET: z.string().nonempty(),
   JWT_ACCESS_EXP: z.string().transform((exp) => parseInt(exp)),
   JWT_REFRESH_EXP: z.string().transform((exp) => parseInt(exp)),
+  APP_ID: z
+    .string()
+    .default("739630")
+    .transform((id) => parseInt(id))
 });
 
 export const prodSchema = baseSchema.extend({

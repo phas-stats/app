@@ -1,43 +1,72 @@
-export function isObject(item: any): item is object {
-  return item && typeof item === 'object' && !Array.isArray(item);
-}
+import { OverallPhasmophobiaStatsData } from "../interfaces/overallPhasmophobiaStats";
 
+export function diffOverallStats(
+  obj1: OverallPhasmophobiaStatsData,
+  obj2: OverallPhasmophobiaStatsData
+): OverallPhasmophobiaStatsData {
+  const result: OverallPhasmophobiaStatsData = {
+    moneyEarned: 0,
+    moneySpent: 0,
+    ghostsIdentified: 0,
+    ghostsMisidentified: 0,
+    deaths: 0,
+    ghosts: {},
+    ghostsKills: {},
+    cursedItems: {},
+    bones: {},
+    monkeyPawWishes: {},
+    tarotCards: {},
+    timesRevived: 0,
+    itemsBought: 0,
+    itemsLost: 0,
+    maps: {}
+  };
 
-export function diff(
-  obj1: Record<string, any>,
-  obj2: Record<string, any>
-): any {
-  if (!isObject(obj1) || !isObject(obj2)) {
-    return obj2;
-  }
+  // Compare simple numeric values
+  const numericKeys = [
+    'moneyEarned', 'moneySpent', 'ghostsIdentified', 'ghostsMisidentified',
+    'deaths', 'timesRevived', 'itemsBought', 'itemsLost'
+  ] as const;
 
-  const result: any = {};
-
-  // Iterate over keys in the new object
-  for (const key in obj2) {
-    if (isObject(obj2[key]) && isObject(obj1[key])) {
-      const value = diff(obj1[key], obj2[key]);
-      if (Object.keys(value).length > 0) {
-        result[key] = value;
-      }
-    } else if (obj2[key] !== obj1[key]) {
-      // Handle numeric values, treating NaN and undefined as 0
-      if (typeof obj2[key] === 'number' || typeof obj1[key] === 'number') {
-        const num1 = Number(obj1[key]) || 0;
-        const num2 = Number(obj2[key]) || 0;
-        if (num2 !== num1) {
-          result[key] = num2 - num1;
-        }
-      } else {
-        result[key] = obj2[key];
-      }
+  for (const key of numericKeys) {
+    if (obj2[key] !== obj1[key]) {
+      (result as any)[key] = obj2[key] - obj1[key];
     }
   }
 
-  // Check for keys removed in obj2
-  for (const key in obj1) {
-    if (!(key in obj2)) {
-      result[key] = undefined; // Or handle as a deletion, e.g., result[key] = null
+  // Compare record values
+  const recordKeys = [
+    'ghosts', 'ghostsKills', 'cursedItems', 'bones', 
+    'monkeyPawWishes', 'tarotCards', 'maps'
+  ] as const;
+
+  for (const key of recordKeys) {
+    result[key] = diffRecordValues(obj1[key], obj2[key]);
+  }
+
+  return result;
+}
+
+function diffRecordValues(
+  record1: Record<string, number>,
+  record2: Record<string, number>
+): Record<string, number> {
+  const result: Record<string, number> = {};
+
+  // Check all keys in record2 (new values)
+  for (const key in record2) {
+    const val1 = record1[key] || 0;
+    const val2 = record2[key] || 0;
+    
+    if (val2 !== val1) {
+      result[key] = val2 - val1;
+    }
+  }
+
+  // Check for keys that exist in record1 but not in record2
+  for (const key in record1) {
+    if (!(key in record2)) {
+      result[key] = -record1[key]; // Negative value indicates removal
     }
   }
 

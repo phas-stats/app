@@ -13,11 +13,11 @@ export default function robots(): MetadataRoute.Robots {
           "/terms",
           "/profile/*",
           "/devlogs",
-          "/assets_use"
+          "/assets_use",
         ],
         disallow: ["/auth/*", "/file-upload", "/api/*", "/_next/*", "/admin/*"],
       },
     ],
-    sitemap: `${process.env.NEXT_SITE_DOMAIN}/sitemap.xml`,
+    sitemap: `${process.env.NEXT_PUBLIC_SITE_DOMAIN}/sitemap.xml`,
   };
 }
