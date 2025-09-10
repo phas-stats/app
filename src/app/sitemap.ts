@@ -7,8 +7,8 @@ const baseUrl = config.SITE_DOMAIN
 async function getUserProfiles(): Promise<{ steamId: string, lastUpdated: Date }[]> {
   const userProfiles = await APIWrapper.getUserIds()
 
-  return userProfiles.map((steamId: bigint) => ({
-    steamId: steamId.toString(),
+  return userProfiles.map((steamId: string) => ({
+    steamId: steamId,
     lastUpdated: new Date(),
   }))
 }
@@ -24,19 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/devlogs`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.5,
-    },
-    {
       url: `${baseUrl}/faq`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/file-upload`,
       lastModified: currentDate,
       changeFrequency: 'monthly' as const,
       priority: 0.3,
@@ -45,32 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/leaderboard`,
       lastModified: currentDate,
       changeFrequency: 'daily' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/assets_use`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/auth/failed`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.2,
-    },
+      priority: 0.7,
+    }
   ]
 
   try {
@@ -79,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/profile/${user.steamId}`,
       lastModified: user.lastUpdated,
       changeFrequency: 'daily' as const,
-      priority: 0.9,
+      priority: 0.2,
     }))
 
     return [...staticRoutes, ...profileRoutes]

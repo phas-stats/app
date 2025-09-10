@@ -138,7 +138,7 @@ export const APIWrapper = {
   },
 
   async getUserIds() {
-    return this._fetchWrapper<bigint[]>(`${this.baseURI}/user/ids`);
+    return this._fetchWrapper<string[]>(`${this.baseURI}/user/ids`);
   },
 
   async _fetchWrapper<T>(url: string, options: RequestInit = {}): Promise<T> {
