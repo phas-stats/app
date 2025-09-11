@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import ProfileClient from "./components/Client";
 import { mainMetadata } from "@/components/Metadata";
-import { config } from "@/config";
-import { APIWrapper } from "@/services/be/api";
+import { UserDAL } from "@/db/dals";
+import pool from "@/db/pool";
 
 export async function generateMetadata({
   params,
@@ -13,26 +13,12 @@ export async function generateMetadata({
     const resolvedParams = await params;
     const steamId = resolvedParams.steamId;
 
-    // console.log("Generating metadata for Steam ID:", steamId);
-    // const queryParams = new URLSearchParams({
-    //   steamId: steamId.toString(),
-    //   appId: config.APP_ID.toString(),
-    // });
-
-    // const response = await fetch(`http://localhost:5173/api/user?${queryParams}`);
-    
-    // if (!response.ok) {
-    //   throw new Error(`API responded with status ${response.status}`);
-    // }
-    
-    // const user = await response.json(); // Parse the JSON response
-    const user = await APIWrapper.getUser(BigInt(steamId), config.APP_ID);
-    console.log("User data:", user);
+    const user = await UserDAL(pool).get(BigInt(steamId));
 
     return {
       ...mainMetadata,
-      title: `${user.profile.personaName}'s Profile - Phas Stats`,
-      description: `Profile of ${user.profile.personaName} and their Phasmophobia statistics`,
+      title: `${user.personaName}'s Profile - Phas Stats`,
+      description: `Profile of ${user.personaName} and their Phasmophobia statistics`,
       alternates: {
         canonical: `/profile/${steamId}`,
       },

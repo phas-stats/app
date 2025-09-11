@@ -15,5 +15,5 @@ export const getCookieConfig = (type: "access" | "refresh"): CookieOptions => ({
   sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   maxAge: (type === "access" ? config.JWT_ACCESS_EXP : config.JWT_REFRESH_EXP),
   path: "/",
-  domain: process.env.COOKIE_DOMAIN || undefined,
+  domain: config.SITE_DOMAIN || undefined,
 });
