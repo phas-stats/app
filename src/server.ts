@@ -8,6 +8,7 @@ import { requestLogger, requestTrackingMiddleware } from "./middlewares";
 import userRouter from "./routes/user";
 import authRouter from "./routes/auth";
 import overallStatsRouter from "./routes/overallStats";
+import uploadStatsRouter from "./routes/uploadStats";
 import pool from "./db/pool";
 import redisClient from "./db/redis";
 import { AppError } from "./types";
@@ -69,6 +70,7 @@ const apiRouter = express.Router();
 apiRouter.use("/user", userRouter(pool, redisClient));
 apiRouter.use("/auth", authRouter(pool, redisClient));
 apiRouter.use("/overall-phasmophobia-stats", overallStatsRouter(pool));
+apiRouter.use("/upload-stats", uploadStatsRouter(pool));
 
 app.use("/api", apiRouter);
 

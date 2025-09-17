@@ -7,6 +7,7 @@ import {
   LeaderboardResponse,
   UserCountResponse,
   User,
+  UploadStats,
 } from "../../interfaces";
 
 export const APIWrapper = {
@@ -139,6 +140,26 @@ export const APIWrapper = {
 
   async getUserIds() {
     return this._fetchWrapper<string[]>(`${this.baseURI}/user/ids`);
+  },
+
+  async createUploadStats(uploadStats: UploadStats) {
+    return this._fetchWrapper<UploadStats>(`${this.baseURI}/upload-stats`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(uploadStats),
+    });
+  },
+
+  async getUploadStats() {
+    return this._fetchWrapper<UploadStats[]>(`${this.baseURI}/upload-stats`);
+  },
+
+  async getUploadStatsCount() {
+    return this._fetchWrapper<{ count: number }>(
+      `${this.baseURI}/upload-stats/count`
+    );
   },
 
   async _fetchWrapper<T>(url: string, options: RequestInit = {}): Promise<T> {

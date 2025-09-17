@@ -27,6 +27,7 @@
     "express": "^5.1.0",
     "express-session": "^1.18.2",
     "framer-motion": "^12.23.12",
+    "html2canvas-pro": "^1.5.11",
     "jsonwebtoken": "^9.0.2",
     "knex": "^3.1.0",
     "multer": "^2.0.2",

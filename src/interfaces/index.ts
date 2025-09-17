@@ -7,3 +7,5 @@ export * from "./game";
 export * from "./phasmophobiaStats";
 export * from "./overallPhasmophobiaStats";
 export * from "./leaderboard";
+export * from "./uploadStats";
+

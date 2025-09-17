@@ -1,4 +1,4 @@
-import LegacyBadge from "./LegacyBadge";
+import LegacyBadge from "../app/profile/[steamId]/components/LegacyBadge";
 import StatCard from "@/components/StatCard";
 import BarChart from "@/components/BarChart";
 import DonutChart from "@/components/DonutChart";
@@ -46,10 +46,14 @@ const parseCamelCase = (str: string): string => {
 
 interface ProfileStatsSectionProps {
   stats: Record<string, any>;
+  steamId?: bigint | null;
+  isAnonymous?: boolean;
 }
 
 export function ProfileStatsSection({
   stats,
+  steamId,
+  isAnonymous = false,
 }: ProfileStatsSectionProps): JSX.Element {
   const [hoveredElement, setHoveredElement] = useState<{
     mapId: string;
@@ -269,7 +273,7 @@ export function ProfileStatsSection({
           <h3 className="text-lg font-semibold mb-3 text-gray-300 border-b border-gray-700 pb-2">
             Performance
           </h3>
-          <div className="mb-4 sm:w-1/3 md:w-1/2">
+          <div className="mb-4 sm:w-1/3 md:w-1/3">
             <StatCard label="Contracts Played" value={`${contractsPlayed}`} />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

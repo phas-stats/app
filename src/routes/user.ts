@@ -56,7 +56,6 @@ export default (pool: Pool, redisClient: any) => {
 
   router.post(
     "/decrypt",
-    authenticateJWT,
     upload.single("file"),
     async (req: Request, res: Response) => {
       const file = req.file;
@@ -67,7 +66,7 @@ export default (pool: Pool, redisClient: any) => {
       }
       logger.info(
         `Decrypting uploaded file for user ${
-          (req.user as { steamId: bigint }).steamId
+          (req.user as { steamId: bigint | null })?.steamId
         }`
       );
       const decryptedData = decryptSaveFile(file.buffer);

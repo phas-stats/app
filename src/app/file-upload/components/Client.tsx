@@ -65,49 +65,66 @@ const FileUpload = () => {
       return;
     }
 
-    if (!steamId) {
-      setError("No Steam ID found. Please log in again.");
-      return;
-    }
-
     setIsUploading(true);
     setError(null);
     setSuccess(null);
     setShowBackButton(false);
 
     try {
-      const existingStats = await APIWrapper.getPhasmophobiaStats(steamId);
       const newStats = await APIWrapper.decryptFile(file);
 
       if (!newStats) {
         throw new Error("Decrypted data is empty.");
       }
 
-      await APIWrapper.savePhasmophobiaStats({
-        steamId: steamId,
+      console.log("Upload debug - isAuth:", isAuth, "steamId:", steamId);
+
+      // Always save to UploadStats for anonymous uploads
+      await APIWrapper.createUploadStats({
         data: newStats,
-      });
+      } as any);
 
-      let overallStatsData;
-      if (existingStats && existingStats.data) {
-        // First process both datasets to the same structure
-        const processedExisting = processUserStatsForOverallStats(
-          existingStats.data
-        );
-        const processedNew = processUserStatsForOverallStats(newStats);
+      // If user is authenticated, also save to PhasmophobiaStats
+      if (isAuth && steamId) {
+        console.log("Processing authenticated user upload");
+        try {
+          const existingStats = await APIWrapper.getPhasmophobiaStats(steamId);
 
-        overallStatsData = diffOverallStats(processedExisting, processedNew);
+          await APIWrapper.savePhasmophobiaStats({
+            steamId: steamId,
+            data: newStats,
+          });
+
+          let overallStatsData;
+          if (existingStats && existingStats.data) {
+            // First process both datasets to the same structure
+            const processedExisting = processUserStatsForOverallStats(
+              existingStats.data
+            );
+            const processedNew = processUserStatsForOverallStats(newStats);
+
+            overallStatsData = diffOverallStats(
+              processedExisting,
+              processedNew
+            );
+          } else {
+            overallStatsData = processUserStatsForOverallStats(newStats);
+          }
+          await APIWrapper.updateOverallPhasmophobiaStats(overallStatsData);
+
+          setSuccess("File uploaded and saved successfully! Redirecting...");
+          setTimeout(() => {
+            window.location.href = `/profile/${steamId.toString()}`;
+          }, 2000);
+        } catch (authError) {
+          console.error("Error saving authenticated user stats:", authError);
+          handleAnonymousUploadSuccess(newStats);
+        }
       } else {
-        overallStatsData = processUserStatsForOverallStats(newStats);
+        // Handle unauthenticated user
+        console.log("Processing anonymous user upload");
+        handleAnonymousUploadSuccess(newStats);
       }
-      await APIWrapper.updateOverallPhasmophobiaStats(overallStatsData);
-
-      setSuccess(
-        "File uploaded and saved successfully! Redirecting to profile..."
-      );
-      setTimeout(() => {
-        window.location.href = `/profile/${steamId.toString()}`;
-      }, 2000);
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : "An unknown error occurred.";
@@ -116,6 +133,15 @@ const FileUpload = () => {
     } finally {
       setIsUploading(false);
     }
+  };
+
+  const handleAnonymousUploadSuccess = (statsData: any) => {
+    setSuccess("File uploaded successfully! Redirecting to your stats page...");
+    // Store stats data temporarily for the stats page
+    sessionStorage.setItem("tempStatsData", JSON.stringify(statsData));
+    setTimeout(() => {
+      router.push("/stats");
+    }, 2000);
   };
 
   if (isLoading) {
@@ -144,51 +170,6 @@ const FileUpload = () => {
               ></path>
             </svg>
             <span className="ml-3 text-white">Checking authentication...</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!isAuth) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen px-4 bg-gray-900">
-        <div className="w-full max-w-md bg-gray-800 rounded-lg shadow-lg p-8">
-          <div className="text-center">
-            <svg
-              className="mx-auto h-16 w-16 text-red-400 mb-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
-              />
-            </svg>
-            <h2 className="text-2xl font-bold text-white mb-4">
-              Access Denied
-            </h2>
-            <p className="text-gray-300 mb-6">
-              You need to be authenticated to upload save files. Please log in
-              with Steam first.
-            </p>
-            <div className="space-y-3">
-              <button
-                onClick={() => router.push("/")}
-                className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors font-medium"
-              >
-                Go to Home
-              </button>
-              <button
-                onClick={() => window.location.assign("/api/auth/steam")}
-                className="w-full px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-md transition-colors font-medium"
-              >
-                Login with Steam
-              </button>
-            </div>
           </div>
         </div>
       </div>
@@ -424,22 +405,22 @@ const FileUpload = () => {
             </div>
           )}
 
-          {showBackButton && (
-            <div className="mt-8 text-center">
-              <button
-                onClick={() => !isUploading && router.back()}
-                className={`px-6 py-3 rounded-md transition-colors font-medium
+          <div className="mt-8 text-center">
+            <button
+              onClick={() =>
+                steamId ? router.push("/profile/" + steamId) : router.push("/")
+              }
+              className={`px-6 py-3 rounded-md transition-colors font-medium
                   ${
                     isUploading
                       ? "bg-gray-700 text-gray-500 cursor-not-allowed"
                       : "bg-gray-700 hover:bg-gray-600 text-gray-200"
                   }`}
-                disabled={isUploading}
-              >
-                ← Back to Profile
-              </button>
-            </div>
-          )}
+              disabled={isUploading}
+            >
+              {steamId ? "← Back to Profile" : "← Back to Home"}
+            </button>
+          </div>
         </div>
       </div>
     </div>

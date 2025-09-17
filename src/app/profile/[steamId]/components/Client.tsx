@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ProfileStatsSection } from "./ProfileStatsSection";
+import { ProfileStatsSection } from "../../../../components/ProfileStatsSection";
 import CountryFlag from "@/components/CountryFlag";
 import AchievementList from "./AchievementsList";
 import { UserDataWithDetailedAchievements } from "@/interfaces";
