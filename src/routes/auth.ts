@@ -8,6 +8,70 @@ import { config } from "../config";
 import { AuthMiddleware, UserMiddleware, rateLimiter } from "../middlewares";
 import logger from "../utils/logger";
 import { AppError, HttpCode } from "../types";
+import { PhasmophobiaStatsDAL, OverallPhasmophobiaStatsDAL } from "../db/dals";
+import { processUserStatsForOverallStats } from "../utils/overallStatsProcessor";
+import { diffOverallStats } from "../utils/diff";
+
+// Private function to handle phasmophobia stats from cookie save file id
+const processSavedFileDataFromCookie = async (
+  req: Request,
+  res: Response,
+  redisClient: any,
+  pool: Pool,
+  steamUser: User
+): Promise<void> => {
+  const saveFileSessionId = req.cookies?.saveFileData;
+  if (!saveFileSessionId) {
+    return;
+  }
+
+  try {
+    const statsDataString = await redisClient.get(`saveFileData:${saveFileSessionId}`);
+    if (!statsDataString) {
+      return;
+    }
+
+    const newStats = JSON.parse(statsDataString);
+    
+    // Use backend components directly instead of APIWrapper
+    const phasmophobiaStatsDAL = PhasmophobiaStatsDAL(pool);
+    const overallStatsDAL = OverallPhasmophobiaStatsDAL(pool);
+    
+    // Process the stats data for authenticated user
+    const existingStats = await phasmophobiaStatsDAL.get(steamUser.steamId);
+
+    await phasmophobiaStatsDAL.upsert({
+      steamId: steamUser.steamId,
+      data: newStats,
+    });
+
+    let overallStatsData;
+    if (existingStats && existingStats.data) {
+      // First process both datasets to the same structure
+      const processedExisting = processUserStatsForOverallStats(
+        existingStats.data
+      );
+      const processedNew = processUserStatsForOverallStats(newStats);
+
+      overallStatsData = diffOverallStats(
+        processedExisting,
+        processedNew
+      );
+    } else {
+      overallStatsData = processUserStatsForOverallStats(newStats);
+    }
+    await overallStatsDAL.upsert(overallStatsData);
+
+    // Clean up the temporary cookie data
+    await redisClient.del(`saveFileData:${saveFileSessionId}`);
+    res.clearCookie("saveFileData", getCookieConfig("saveFileData"));
+    
+    logger.info(`Processed saved file data for authenticated user ${steamUser.steamId}`);
+  } catch (cookieError) {
+    logger.error(`Error processing saved file data for user ${steamUser.steamId}: ${cookieError}`);
+    // Don't fail the authentication process if cookie processing fails
+  }
+};
 
 export default (pool: Pool, redisClient: any) => {
   const router = Router();
@@ -122,6 +186,9 @@ export default (pool: Pool, redisClient: any) => {
         };
         await userMiddleware.create(userData);
         logger.info(`Created or updated user ${steamUser.steamId}`);
+
+        // Process saved file data from cookie if available
+        await processSavedFileDataFromCookie(req, res, redisClient, pool, steamUser);
 
         res.cookie("accessToken", accessToken, accessCfg);
         res.cookie("refreshToken", refreshToken, refreshCfg);

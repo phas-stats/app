@@ -9,6 +9,7 @@ import userRouter from "./routes/user";
 import authRouter from "./routes/auth";
 import overallStatsRouter from "./routes/overallStats";
 import uploadStatsRouter from "./routes/uploadStats";
+import cookieRouter from "./routes/cookies";
 import pool from "./db/pool";
 import redisClient from "./db/redis";
 import { AppError } from "./types";
@@ -53,7 +54,6 @@ app.get("/metrics", async (_req: Request, res: Response) => {
 });
 
 app.use(requestTrackingMiddleware);
-// session is necessary for passport functionality
 app.use(
   session({
     secret: config.SESSION_SECRET,
@@ -71,6 +71,7 @@ apiRouter.use("/user", userRouter(pool, redisClient));
 apiRouter.use("/auth", authRouter(pool, redisClient));
 apiRouter.use("/overall-phasmophobia-stats", overallStatsRouter(pool));
 apiRouter.use("/upload-stats", uploadStatsRouter(pool));
+apiRouter.use("/cookies", cookieRouter(redisClient));
 
 app.use("/api", apiRouter);
 

@@ -9,11 +9,27 @@ type CookieOptions = {
   domain?: string;
 };
 
-export const getCookieConfig = (type: "access" | "refresh"): CookieOptions => ({
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-  maxAge: (type === "access" ? config.JWT_ACCESS_EXP : config.JWT_REFRESH_EXP),
-  path: "/",
-  domain: config.SITE_DOMAIN || undefined,
-});
+export const getCookieConfig = (
+  type: "access" | "refresh" | "saveFileData"
+): CookieOptions => {
+  const domain = process.env.SITE_DOMAIN;
+  const isProduction = process.env.NODE_ENV === "production";
+
+  const cleanDomain = domain
+    ? domain.replace(/^(https?:\/\/)?(www\.)?/, "")
+    : undefined;
+
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge:
+      type === "access"
+        ? config.JWT_ACCESS_EXP
+        : type === "refresh"
+        ? config.JWT_REFRESH_EXP
+        : 3600 * 1000,
+    path: "/",
+    ...(isProduction && cleanDomain ? { domain: cleanDomain } : {}),
+  };
+};

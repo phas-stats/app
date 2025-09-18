@@ -135,13 +135,19 @@ const FileUpload = () => {
     }
   };
 
-  const handleAnonymousUploadSuccess = (statsData: any) => {
+  const handleAnonymousUploadSuccess = async (statsData: any) => {
     setSuccess("File uploaded successfully! Redirecting to your stats page...");
-    // Store stats data temporarily for the stats page
-    sessionStorage.setItem("tempStatsData", JSON.stringify(statsData));
-    setTimeout(() => {
-      router.push("/stats");
-    }, 2000);
+    // Store stats data in backend cookies instead of sessionStorage
+    try {
+      await APIWrapper.saveFileToBackendCookies(statsData);
+      setTimeout(() => {
+        router.push("/stats");
+      }, 2000);
+    } catch (error) {
+      console.error("Error saving to backend cookies:", error);
+      setError("Failed to save stats data. Please try again.");
+      setShowBackButton(true);
+    }
   };
 
   if (isLoading) {

@@ -162,6 +162,29 @@ export const APIWrapper = {
     );
   },
 
+  async saveFileToBackendCookies(statsData: any) {
+    return this._fetchWrapper<{ success: boolean }>(
+      `${this.baseURI}/cookies/save-file`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ statsData }),
+        credentials: "include",
+      }
+    );
+  },
+
+  async getFileFromBackendCookies() {
+    return this._fetchWrapper<{ statsData: any }>(
+      `${this.baseURI}/cookies/save-file`,
+      {
+        credentials: "include",
+      }
+    );
+  },
+
   async _fetchWrapper<T>(url: string, options: RequestInit = {}): Promise<T> {
     let response: Response;
 
