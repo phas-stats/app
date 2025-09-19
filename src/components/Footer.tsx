@@ -146,7 +146,7 @@ export default function Footer() {
                   <FaEnvelope className="h-6 w-6" />
                 </a>
                 <a
-                  href="https://www.reddit.com/r/phasstats"
+                  href="https://www.reddit.com/r/phas__stats"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Reddit"
