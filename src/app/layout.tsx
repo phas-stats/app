@@ -28,6 +28,7 @@ export default function RootLayout({
         name="google-site-verification"
         content="6SC8yWjpMxM2e9sqS5kNf7lMQEmXtuK9kH9Ds34PneE"
       />
+      <meta name="yandex-verification" content="7f7979d1d27a7c46" />
       <body className="bg-gray-900">
         <ReactQueryProvider>
           <AuthProvider>
