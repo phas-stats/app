@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { FaEnvelope, FaReddit } from "react-icons/fa";
+import { FaEnvelope, FaDiscord } from "react-icons/fa";
 
 const ScrollToTop = () => {
   const pathname = usePathname();
@@ -146,13 +146,13 @@ export default function Footer() {
                   <FaEnvelope className="h-6 w-6" />
                 </a>
                 <a
-                  href="https://www.reddit.com/r/phas__stats"
+                  href="https://discord.gg/kMEsg38Y"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Reddit"
+                  aria-label="Discord"
                   className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
                 >
-                  <FaReddit className="h-6 w-6" />
+                  <FaDiscord className="h-6 w-6" />
                 </a>
               </div>
             </div>
