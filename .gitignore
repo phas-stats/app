@@ -48,3 +48,5 @@ prometheus-data
 redis_data
 npm_data
 npm_letsencrypt
+data_loki
+alloy_data

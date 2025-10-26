@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { APIWrapper } from "@/services/be/api";
 import CountryFlag from "@/components/CountryFlag";
@@ -11,11 +11,19 @@ import { useLayoutContext } from "@/providers/Layout";
 import { LeaderboardResponse, Pagination } from "@/interfaces";
 
 export default function Leaderboard() {
-  const [page, setPage] = useState(1);
+  const searchParams = useSearchParams();
+  const urlPage = parseInt(searchParams.get('page') || '1');
+  const [page, setPage] = useState(urlPage);
   const pageSize = 10;
   const { appId } = useAppContext();
   const router = useRouter();
   const { setIsLoading } = useLayoutContext();
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', page.toString());
+    router.replace(`?${params.toString()}`, { scroll: false });
+  }, [page, searchParams, router]);
 
   const {
     data: leaderboardResponse,
@@ -32,6 +40,7 @@ export default function Leaderboard() {
   useEffect(() => {
     setIsLoading(isQueryLoading);
   }, [isQueryLoading, setIsLoading]);
+
   const handlePageChange = (newPage: number) => {
     if (
       leaderboardResponse?.pagination &&
@@ -39,9 +48,12 @@ export default function Leaderboard() {
       newPage <= leaderboardResponse.pagination.totalPages
     ) {
       setPage(newPage);
-      refetch();
     }
   };
+
+  useEffect(() => {
+    setPage(urlPage);
+  }, [urlPage]);
 
   if (isError) {
     return (

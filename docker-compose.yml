@@ -57,17 +57,6 @@ services:
     networks:
       - app-network
 
-  prometheus:
-    image: prom/prometheus
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
-      - prometheus-data:/prometheus
-    networks:
-      - app-network
-    command:
-      - "--config.file=/etc/prometheus/prometheus.yml"
-      - "--storage.tsdb.path=/prometheus"
-
   migrate:
     build:
       context: .
@@ -112,7 +101,7 @@ services:
       POSTGRES_APP_USER: ${POSTGRES_APP_USER}
       POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
       - ./postgres-init:/docker-entrypoint-initdb.d/
     env_file:
       - .env
@@ -133,6 +122,18 @@ services:
     networks:
       - app-network
 
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    networks:
+      - app-network
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-remote-write-receiver"
+
   grafana:
     image: grafana/grafana
     env_file:
@@ -141,14 +142,43 @@ services:
       - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER}
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD}
       - GF_PATHS_PROVISIONING=/etc/grafana/provisioning
-    ports:
-      - "3000:3000"
     volumes:
       - grafana-storage:/var/lib/grafana
       - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
       - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards
       - ./grafana/provisioning/dashboards_json:/etc/grafana/provisioning/dashboards_json
     networks:
+      - app-network
+  
+  loki:
+    image: docker.io/grafana/loki:latest
+    command: "-config.file=/etc/loki/config.yaml"
+    volumes:
+      - ./loki/config/config.yaml:/etc/loki/config.yaml:ro
+      - data_loki:/loki:rw
+    restart: unless-stopped
+    networks:
+      - app-network
+  
+  alloy:
+   image: grafana/alloy:latest
+   privileged: true
+   environment:
+      ALLOY_DEPLOY_MODE: docker
+   volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy
+      - /proc:/rootproc:ro
+      - /var/run/docker.sock.raw:/var/run/docker.sock
+      - /sys:/sys:ro
+      - /:/rootfs:ro
+      - /dev/disk/:/dev/disk:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+   command: run --server.http.listen-addr=0.0.0.0:12345 --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy
+   extra_hosts:
+        - "host.docker.internal:host-gateway"
+   devices:
+        - /dev/kmsg
+   networks:
       - app-network
 
 volumes:
@@ -158,6 +188,8 @@ volumes:
   redis_data:
   npm_data:
   npm_letsencrypt:
+  data_loki:
+  alloy_data:
 
 networks:
   app-network:

@@ -1,5 +1,6 @@
 import { mainMetadata } from "@/components/Metadata";
 import Leaderboard from "./components/Client";
+import { Suspense } from "react";
 
 export async function generateMetadata() {
   return {
@@ -14,5 +15,9 @@ export async function generateMetadata() {
 }
 
 export default function LeaderboardPage() {
-  return <Leaderboard />;
+  return (
+    <Suspense>
+      <Leaderboard />
+    </Suspense>
+  );
 }
