@@ -32,6 +32,8 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+      redis:
+        condition: service_healthy
     environment:
       - POSTGRES_USER=${POSTGRES_APP_USER}
       - POSTGRES_PASSWORD=${POSTGRES_APP_PASSWORD}
@@ -41,6 +43,11 @@ services:
       - ./logs:/app/logs
     networks:
       - app-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "10"
 
   scheduler:
     build:
@@ -56,6 +63,11 @@ services:
       - ./logs:/app/logs
     networks:
       - app-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "10"
 
   migrate:
     build:
@@ -117,6 +129,11 @@ services:
     image: redis:latest
     command: redis-server --appendonly yes
     restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     volumes:
       - redis_data:/data
     networks:
