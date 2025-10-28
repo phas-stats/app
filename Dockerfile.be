@@ -30,4 +30,4 @@ RUN npm ci --omit=dev
 
 # 3. Runtime configuration
 ENV NODE_ENV=production
-USER node
+USER root
