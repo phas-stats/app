@@ -13,7 +13,9 @@ export const mapIdToName: Record<string, string | null> = {
   "11": "Tanglewood Drive",
   "12": "Willow Street",
   "13": null,
-  "14": "Point Hope"
+  "14": "Point Hope",
+  "15": null,
+  "42": "Nell's Diner"
 };
 
 export interface MapData {
