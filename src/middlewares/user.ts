@@ -79,6 +79,13 @@ export const UserMiddleware = (pool: Pool) => ({
       );
     }
 
+    if (game.playtimeHours === 0) {
+      throw new AppError(
+        `User's statistics for the game with appId ${appId} are not available`,
+        HttpCode.NOT_FOUND
+      );
+    }
+
     return {
       game,
       achievements: achievementsResult.playerstats.achievements,
